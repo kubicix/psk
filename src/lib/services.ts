@@ -83,7 +83,11 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
     ],
     relatedSlugs: ['depresyon-terapisi', 'anksiyete-terapisi', 'online-terapi'],
-    relatedPostSlugs: ['depresyon-belirtileri', 'online-terapi-etkili-mi'],
+    relatedPostSlugs: [
+      'depresyon-belirtileri',
+      'online-terapi-etkili-mi',
+      'obsesyon-ve-kompulsiyonlar',
+    ],
   },
   {
     slug: 'cocuk-ergen-psikolojisi',
@@ -263,7 +267,11 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
     ],
     relatedSlugs: ['bireysel-terapi', 'depresyon-terapisi', 'online-terapi'],
-    relatedPostSlugs: ['online-terapi-etkili-mi', 'depresyon-belirtileri'],
+    relatedPostSlugs: [
+      'online-terapi-etkili-mi',
+      'depresyon-belirtileri',
+      'obsesyon-ve-kompulsiyonlar',
+    ],
   },
   {
     slug: 'online-terapi',
