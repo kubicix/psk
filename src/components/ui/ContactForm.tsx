@@ -47,7 +47,7 @@ export function ContactForm() {
       </h3>
       <form ref={formRef} onSubmit={handleSubmit} id="contact-form">
         {/* Honeypot field - hidden from users, catches spam bots */}
-        <div className="absolute -left-[9999px]" aria-hidden="true">
+        <div className="sr-only" aria-hidden="true">
           <label htmlFor="website">Web siteniz</label>
           <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
         </div>
@@ -60,6 +60,8 @@ export function ContactForm() {
             className="w-full border-2 border-[rgba(230,230,250,0.5)] rounded-[12px] p-[14px_18px] text-base bg-bg-light focus:outline-none focus:border-accent focus:shadow-[0_0_0_4px_rgba(147,112,219,0.1)] focus:bg-white focus:-translate-y-[2px] hover:border-[rgba(147,112,219,0.3)] transition-all duration-300 max-[575px]:text-base max-[575px]:p-[10px_12px]"
             id="user_name"
             name="user_name"
+            autoComplete="name"
+            enterKeyHint="next"
             required
           />
         </div>
@@ -72,6 +74,8 @@ export function ContactForm() {
             className="w-full border-2 border-[rgba(230,230,250,0.5)] rounded-[12px] p-[14px_18px] text-base bg-bg-light focus:outline-none focus:border-accent focus:shadow-[0_0_0_4px_rgba(147,112,219,0.1)] focus:bg-white focus:-translate-y-[2px] hover:border-[rgba(147,112,219,0.3)] transition-all duration-300 max-[575px]:text-base max-[575px]:p-[10px_12px]"
             id="user_email"
             name="user_email"
+            autoComplete="email"
+            enterKeyHint="next"
             required
           />
         </div>
@@ -86,8 +90,10 @@ export function ContactForm() {
             name="user_phone"
             placeholder="0555 000 00 00"
             pattern="[0-9\s\(\)\-\+]{10,15}"
+            autoComplete="tel"
+            enterKeyHint="next"
           />
-          <div className="text-xs text-text-light mt-2">
+          <div className="text-xs text-gray-600 font-medium mt-2">
             İsteğe bağlı - Sizi arayabilmemiz için
           </div>
         </div>
@@ -100,6 +106,7 @@ export function ContactForm() {
             id="message"
             name="message"
             rows={5}
+            enterKeyHint="send"
             required
           />
         </div>
@@ -107,11 +114,11 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="relative overflow-hidden w-full lg:w-auto min-h-[44px] mt-2.5 bg-accent hover:bg-opacity-95 text-white font-semibold py-3.5 px-[35px] rounded-[30px] transition-all duration-300 shadow-[0_4px_15px_rgba(147,112,219,0.3)] hover:-translate-y-[3px] hover:shadow-[0_8px_25px_rgba(147,112,219,0.5)] active:translate-y-[-1px] disabled:opacity-75 disabled:cursor-not-allowed max-[375px]:text-[0.95rem] max-[375px]:py-2.5 max-[375px]:px-[25px] max-[575px]:w-full"
+          className="relative overflow-hidden w-full lg:w-auto min-h-[44px] mt-2.5 bg-accent hover:bg-[#7B52C7] text-white font-semibold py-3.5 px-[35px] rounded-[30px] transition-all duration-300 shadow-[0_4px_15px_rgba(147,112,219,0.3)] hover:-translate-y-[3px] hover:shadow-[0_8px_25px_rgba(147,112,219,0.5)] active:translate-y-[-1px] disabled:opacity-75 disabled:cursor-not-allowed max-[375px]:text-[0.95rem] max-[375px]:py-2.5 max-[375px]:px-[25px] max-[575px]:w-full"
         >
           {isSubmitting ? (
             <span className="flex items-center justify-center gap-2">
-              <FontAwesomeIcon icon={faSpinner} className="animate-spin h-5 w-5" />
+              <FontAwesomeIcon icon={faSpinner} className="animate-spin h-5 w-5" aria-hidden="true" />
               Gönderiliyor...
             </span>
           ) : (

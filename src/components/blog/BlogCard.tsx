@@ -45,11 +45,11 @@ export function BlogCard({ post, index }: BlogCardProps) {
         </div>
 
         {/* Title */}
-        <h2 className="text-xl font-bold text-text-dark mb-3 leading-[1.4] group-hover:text-accent transition-colors duration-300 max-[767px]:text-lg">
-          <Link href={`/blog/${post.slug}`} className="no-underline text-inherit hover:text-accent">
+        <h3 className="text-xl font-bold text-text-dark mb-3 leading-[1.4] group-hover:text-[#5B3E9E] transition-colors duration-300 max-[767px]:text-lg">
+          <Link href={`/blog/${post.slug}`} className="no-underline text-inherit hover:text-[#5B3E9E]">
             {post.title}
           </Link>
-        </h2>
+        </h3>
 
         {/* Description */}
         <p className="text-text-light text-[0.95rem] leading-[1.7] mb-5 line-clamp-3">
@@ -59,24 +59,26 @@ export function BlogCard({ post, index }: BlogCardProps) {
         {/* Meta Info */}
         <div className="flex items-center justify-between pt-4 border-t border-[rgba(0,0,0,0.06)]">
           <div className="flex items-center gap-4 text-sm text-text-light">
-            <span className="flex items-center gap-1.5">
-              <FontAwesomeIcon icon={faCalendarAlt} className="h-3.5 w-3.5 text-accent opacity-60" />
+            <time dateTime={post.date} className="flex items-center gap-1.5">
+              <FontAwesomeIcon icon={faCalendarAlt} className="h-3.5 w-3.5 text-accent opacity-75" aria-hidden="true" />
               {formatDate(post.date)}
-            </span>
+            </time>
             <span className="flex items-center gap-1.5">
-              <FontAwesomeIcon icon={faClock} className="h-3.5 w-3.5 text-accent opacity-60" />
+              <FontAwesomeIcon icon={faClock} className="h-3.5 w-3.5 text-accent opacity-75" aria-hidden="true" />
               {post.readingTime}
             </span>
           </div>
 
           <Link
             href={`/blog/${post.slug}`}
-            className="flex items-center gap-1.5 text-accent font-medium text-sm no-underline group/link"
+            aria-label={`"${post.title}" yazısını oku`}
+            className="flex items-center gap-1.5 text-[#5B3E9E] hover:text-[#4A2E8E] font-semibold text-sm no-underline group/link"
           >
             Oku
             <FontAwesomeIcon
               icon={faArrowRight}
               className="h-3 w-3 transition-transform duration-300 group-hover/link:translate-x-1"
+              aria-hidden="true"
             />
           </Link>
         </div>

@@ -34,27 +34,31 @@ export function Navbar() {
   };
 
   return (
-    <nav
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-[10px] min-h-[70px] flex items-center ${
         isScrolled
           ? 'bg-[rgba(255,255,255,0.98)] shadow-[0_2px_30px_rgba(147,112,219,0.1)]'
           : 'bg-white shadow-[0_2px_20px_rgba(0,0,0,0.05)]'
       }`}
     >
-      <div className="container mx-auto px-4 flex flex-wrap items-center justify-between">
+      <nav
+        aria-label="Ana Gezinti"
+        className="container mx-auto px-4 flex flex-wrap items-center justify-between"
+      >
         {/* Brand */}
         <a
           href="#home"
           onClick={(e) => handleLinkClick(e, '#home')}
           className="flex items-center font-semibold text-xl max-[767px]:text-lg group no-underline"
+          aria-label="Psikolog Asya Özcan - Ana Sayfa"
         >
           <div className="relative h-10 w-10 mr-3 overflow-hidden transition-transform duration-300 group-hover:scale-110 max-[767px]:h-[35px] max-[767px]:w-[35px] max-[767px]:mr-2.5">
             <Image
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="Psikolog Asya Özcan Logo"
-              fill
-              sizes="(max-width: 767px) 35px, 40px"
-              className="object-contain"
+              width={40}
+              height={40}
+              className="object-contain w-full h-full"
             />
           </div>
           <span className="text-text-dark font-semibold text-[1.4rem] max-[375px]:text-[1.1rem] max-[480px]:text-[1.2rem] max-[767px]:text-[1.2rem]">
@@ -70,7 +74,7 @@ export function Navbar() {
           aria-expanded={isOpen}
           aria-controls="main-nav-links"
         >
-          <FontAwesomeIcon icon={faBars} className="text-accent text-[1.2rem]" />
+          <FontAwesomeIcon icon={faBars} className="text-[#5B3E9E] text-[1.2rem]" />
         </button>
 
         {/* Nav Links */}
@@ -88,10 +92,11 @@ export function Navbar() {
                   <a
                     href={link.href}
                     onClick={(e) => handleLinkClick(e, link.href)}
+                    aria-current={isActive ? 'true' : undefined}
                     className={`block py-2 px-3 lg:mx-2.5 font-medium rounded-lg transition-all duration-300 relative nav-link max-[991px]:text-center ${
                       isActive
-                        ? 'text-accent bg-[rgba(147,112,219,0.1)]'
-                        : 'text-text-dark hover:text-accent hover:bg-[rgba(147,112,219,0.05)]'
+                        ? 'text-[#5B3E9E] font-semibold bg-[rgba(147,112,219,0.15)]'
+                        : 'text-text-dark hover:text-[#5B3E9E] hover:bg-[rgba(147,112,219,0.08)]'
                     }`}
                   >
                     {link.label}
@@ -101,7 +106,7 @@ export function Navbar() {
             })}
           </ul>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }

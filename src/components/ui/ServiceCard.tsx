@@ -15,12 +15,12 @@ export function ServiceCard({ service }: ServiceCardProps) {
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent to-secondary scale-x-0 transition-transform duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-x-100" />
 
       {/* Service Icon */}
-      <div className="service-icon text-[3rem] text-accent mb-5 inline-block transition-all duration-600 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:[transform:scale(1.1)_rotateY(360deg)] max-[375px]:text-[2.5rem]">
-        <FontAwesomeIcon icon={service.icon} className="h-12 w-12" />
+      <div className="service-icon text-[3rem] text-accent mb-5 inline-block transition-all duration-600 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:[transform:scale(1.1)_rotateY(360deg)] max-[375px]:text-[2.5rem]" aria-hidden="true">
+        <FontAwesomeIcon icon={service.icon} className="h-12 w-12" aria-hidden="true" />
       </div>
 
       <h3 className="text-text-dark font-semibold text-xl mb-4 max-[375px]:text-lg">
-        <Link href={service.href} className="no-underline text-inherit hover:text-accent transition-colors duration-300">
+        <Link href={service.href} className="no-underline text-inherit hover:text-[#5B3E9E] transition-colors duration-300">
           {service.title}
         </Link>
       </h3>
@@ -29,12 +29,14 @@ export function ServiceCard({ service }: ServiceCardProps) {
       </p>
       <Link
         href={service.href}
-        className="inline-flex items-center gap-1.5 text-accent font-medium text-sm no-underline group/link"
+        aria-label={`${service.title} hizmeti hakkında detaylı bilgi`}
+        className="inline-flex items-center gap-1.5 text-[#5B3E9E] hover:text-[#4A2E8E] font-semibold text-sm no-underline group/link"
       >
         Detaylı Bilgi
         <FontAwesomeIcon
           icon={faArrowRight}
           className="h-3 w-3 transition-transform duration-300 group-hover/link:translate-x-1"
+          aria-hidden="true"
         />
       </Link>
     </div>

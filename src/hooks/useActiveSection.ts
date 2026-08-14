@@ -4,28 +4,45 @@ export function useActiveSection(sectionIds: string[]): string {
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 120; // offset
+    const visibleSections = new Map<string, number>();
 
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (!el) continue;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleSections.set(entry.target.id, entry.intersectionRatio);
+          } else {
+            visibleSections.delete(entry.target.id);
+          }
+        });
 
-        const top = el.offsetTop;
-        const height = el.offsetHeight;
+        // Find the section with the highest intersection ratio
+        let bestId = '';
+        let maxRatio = -1;
+        visibleSections.forEach((ratio, id) => {
+          if (ratio > maxRatio) {
+            maxRatio = ratio;
+            bestId = id;
+          }
+        });
 
-        if (scrollPosition >= top && scrollPosition < top + height) {
-          setActiveSection(id);
-          break;
+        if (bestId) {
+          setActiveSection(bestId);
         }
+      },
+      {
+        rootMargin: '-80px 0px -40% 0px',
+        threshold: [0, 0.25, 0.5, 0.75, 1],
       }
-    };
+    );
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
     };
   }, [sectionIds]);
 

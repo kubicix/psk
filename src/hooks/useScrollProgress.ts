@@ -4,15 +4,20 @@ export function useScrollProgress(): number {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    let ticking = false;
+
     const handleScroll = () => {
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      if (scrollHeight === 0) {
-        setProgress(0);
-        return;
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          if (scrollHeight > 0) {
+            setProgress((scrollTop / scrollHeight) * 100);
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
-      const currentProgress = (scrollTop / scrollHeight) * 100;
-      setProgress(currentProgress);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });

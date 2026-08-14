@@ -45,14 +45,14 @@ export function ServicesSection() {
             <FadeIn delay={600}>
               <div className="bg-white rounded-[20px] p-[30px] border border-[rgba(230,230,250,0.5)] shadow-[0_5px_25px_rgba(0,0,0,0.08)] hover:shadow-[0_15px_40px_rgba(147,112,219,0.2)] hover:border-[rgba(147,112,219,0.3)] transition-all duration-400 max-[767px]:p-5">
                 <div className="flex items-center mb-[15px] max-[375px]:flex-col max-[375px]:items-start">
-                  <div className="text-[2.5rem] text-accent mr-5 shrink-0 max-[375px]:mb-2">
-                    <FontAwesomeIcon icon={faMapMarkerAlt} className="h-10 w-10" />
+                  <div className="text-[2.5rem] text-[#5B3E9E] mr-5 shrink-0 max-[375px]:mb-2">
+                    <FontAwesomeIcon icon={faMapMarkerAlt} className="h-10 w-10" aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="text-text-dark font-semibold text-xl mb-[5px]">
                       Hizmet Lokasyonları
                     </h3>
-                    <p className="text-accent font-medium m-0">
+                    <p className="text-[#5B3E9E] font-semibold m-0">
                       İzmit Merkez Klinik & Online Platform
                     </p>
                   </div>
@@ -73,7 +73,7 @@ export function ServicesSection() {
                       allowFullScreen
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
-                      title="Google Maps Location"
+                      title="Psikolog Asya Özcan Klinik Konumu (İzmit / Kocaeli Haritası)"
                     />
                   </div>
                 </div>

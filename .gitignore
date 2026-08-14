@@ -26,6 +26,7 @@
 
 # lighthouse (stray chrome profile dirs from CLI runs, sometimes named as a literal Windows path)
 lighthouse.*
+lighthouse-*.json
 /C:\\*
 *.report.html
 *.report.json

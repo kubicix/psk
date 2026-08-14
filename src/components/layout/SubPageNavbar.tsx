@@ -15,11 +15,11 @@ export function SubPageNavbar() {
         >
           <div className="relative h-10 w-10 mr-3 overflow-hidden transition-transform duration-300 group-hover:scale-110 max-[767px]:h-[35px] max-[767px]:w-[35px] max-[767px]:mr-2.5">
             <Image
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="Psikolog Asya Özcan Logo"
-              fill
-              sizes="(max-width: 767px) 35px, 40px"
-              className="object-contain"
+              width={40}
+              height={40}
+              className="object-contain w-full h-full"
             />
           </div>
           <span className="font-semibold text-[1.4rem] max-[375px]:text-[1.1rem] max-[480px]:text-[1.2rem] max-[767px]:text-[1.2rem]">

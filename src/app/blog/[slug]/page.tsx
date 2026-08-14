@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         url: SITE_URL,
         logo: {
           '@type': 'ImageObject',
-          url: `${SITE_URL}/images/logo.png`,
+          url: `${SITE_URL}/images/logo.webp`,
         },
       },
       datePublished: post.date,

@@ -1,9 +1,14 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/next';
+import { config } from '@fortawesome/fontawesome-svg-core';
+import '@fortawesome/fontawesome-svg-core/styles.css';
 import './globals.css';
 import { SITE_URL, GBP_URL } from '@/lib/constants';
+
+// Prevent FontAwesome from dynamically adding CSS on the client (causes hydration shifts)
+config.autoAddCss = false;
 
 // No explicit weights: loads Inter as a single variable font file (covers 100-900)
 // instead of five separate weight files — fewer font requests, faster text render.
@@ -25,7 +30,7 @@ const schemaData = {
       description:
         'İzmit / Kocaeli merkezli psikolog. Çocuk, genç ve yetişkin psikolojisi, otizm ve özel eğitim desteği, depresyon ve anksiyete terapisi, online terapi, MMPI ve objektif testler.',
       image: `${SITE_URL}/images/asyaozcanpp.webp`,
-      logo: `${SITE_URL}/images/logo.png`,
+      logo: `${SITE_URL}/images/logo.webp`,
       url: SITE_URL,
       email: 'psikologasyaozcan@gmail.com',
       address: {
@@ -167,11 +172,20 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: '#9370DB',
+  colorScheme: 'light',
+  width: 'device-width',
+  initialScale: 1,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isVercel = Boolean(process.env.VERCEL === '1' || process.env.NEXT_PUBLIC_VERCEL_ENV);
+
   return (
     <html lang="tr" className="scroll-smooth">
       <head>
@@ -185,8 +199,8 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} font-sans antialiased text-text-dark bg-white m-0 p-0`}>
         {children}
-        <SpeedInsights />
-        <Analytics />
+        {isVercel && <SpeedInsights />}
+        {isVercel && <Analytics />}
       </body>
     </html>
   );

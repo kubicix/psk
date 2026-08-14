@@ -21,8 +21,9 @@
   }
 }
 
-/* Base custom styles matching the original project */
+/* Base custom styles matching modern web guidance */
 :root {
+  color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
 }
@@ -35,6 +36,27 @@
 
 body {
   line-height: 1.6;
+}
+
+/* Modern Typography: Balance headings and pretty paragraphs */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Modern Rendering Optimization for below-the-fold sections */
+section:not(#home) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* Accessible focus outlines for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #5B3E9E;
+  outline-offset: 2px;
 }
 
 /* Nav Link Underline Hover Effect */
@@ -54,21 +76,26 @@ body {
   transform: translateX(-50%) scaleX(1);
 }
 
-/* Desktop Scroll Snap */
-@media (min-width: 992px) {
-  html {
-    scroll-snap-type: y proximity;
-  }
-  section {
-    scroll-snap-align: start;
-  }
-}
-
 /* High DPI Font Smoothing */
 @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
   body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

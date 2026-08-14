@@ -22,7 +22,8 @@ export function AboutSection() {
                   src="/images/asyaozcanpp.webp"
                   alt="Psikolog Asya Özcan"
                   fill
-                  sizes="(max-width: 375px) 200px, (max-width: 480px) 220px, (max-width: 767px) 250px, 300px"
+                  loading="lazy"
+                  sizes="(max-width: 480px) 220px, (max-width: 768px) 250px, 300px"
                   className="object-cover object-[center_20%]"
                 />
               </div>
