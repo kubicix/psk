@@ -47,7 +47,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#about" className="text-sm text-gray-200 hover:text-white underline-offset-4 hover:underline transition-colors duration-300">
+                <Link href="/hakkimda" className="text-sm text-gray-200 hover:text-white underline-offset-4 hover:underline transition-colors duration-300">
                   Hakkımda
                 </Link>
               </li>
@@ -62,7 +62,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#contact" className="text-sm text-gray-200 hover:text-white underline-offset-4 hover:underline transition-colors duration-300">
+                <Link href="/iletisim" className="text-sm text-gray-200 hover:text-white underline-offset-4 hover:underline transition-colors duration-300">
                   İletişim & Randevu
                 </Link>
               </li>

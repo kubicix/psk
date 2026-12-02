@@ -34,7 +34,7 @@ export async function GET() {
     <title>Psikolog Asya Özcan | Blog</title>
     <link>${SITE_URL}/blog</link>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Çocuk psikolojisi, depresyon, anksiyete, online terapi ve ruh sağlığı üzerine uzman psikolog yazıları.</description>
+    <description>Çocuk psikolojisi, depresyon, anksiyete, online terapi ve ruh sağlığı üzerine psikolog yazıları.</description>
     <language>tr</language>
 ${items}
   </channel>

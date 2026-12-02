@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { SectionTitle } from '@/components/ui/SectionTitle';
+import Link from 'next/link';
 import { FadeIn } from '@/components/ui/FadeIn';
 
 export function AboutSection() {
@@ -37,22 +38,17 @@ export function AboutSection() {
                   Merhaba, Ben Asya Özcan
                 </h3>
                 <p className="mb-4">
-                  Fenerbahçe Üniversitesi Psikoloji Bölümü&apos;nden &quot;Onur&quot; derecesi ile mezun oldum. İzmit
-                  merkezli kliniğimizde ve online platformda çocuk, genç ve yetişkin ruh sağlığı alanında
-                  hizmet veriyorum. Sertifikalı MMPI ve Objektif Çocuk Testleri Uygulayıcısı olarak, özel
-                  eğitim ve gelişimsel bozukluklar konusunda uzmanlaştım.
+                  Fenerbahçe Üniversitesi Psikoloji Bölümü&apos;nden &quot;Onur&quot; derecesi ile mezun oldum. Online
+                  ve İzmit&apos;te yüz yüze olarak çocuk, genç ve yetişkin ruh sağlığı alanında
+                  hizmet veriyorum. Sertifikalı MMPI ve Objektif Çocuk Testleri Uygulayıcısıyım; özel eğitim alanında çalışma deneyimim var.
                 </p>
                 <p className="mb-4">
-                  Özel eğitim alanında deneyimli olarak, otizm spektrum bozukluğu, gelişimsel gecikmeler,
-                  öğrenme güçlükleri olan çocuklarla çalışıyorum. Ayrıca çocuklarda okul fobisi, davranış
-                  sorunları, gençlerde sosyal anksiyete ve kimlik arayışı, yetişkinlerde depresyon konularında
-                  bireyselleştirilmiş terapi planları uyguluyorum. İngilizce ve Almanca dillerinde de hizmet
+                  Gelişimi yaşıtlarından farklı ilerleyen çocuklarla ve aileleriyle çalışıyorum. Ayrıca çocuklarda okula uyum ve davranış sorunları, gençlerde çekingenlik ve kimlik arayışı, yetişkinlerde duygusal zorlanmalar konularında kişiye özel görüşme planları oluşturuyorum. İngilizce ve Almanca dillerinde de hizmet
                   verebiliyorum.
                 </p>
                 <p className="mb-4">
-                  Yetişkin ruh sağlığı alanında, depresyon, anksiyete bozuklukları, yaşam geçişi zorlukları,
-                  iş stresi, ilişki sorunları ve kişisel gelişim konularında destek sağlıyorum. Hem
-                  kliniğimizde yüz yüze hem de online platformda, yetişkinlerin ruhsal sağlığını güçlendirmek
+                  Yetişkinlerle; yoğun stres ve kaygı, yaşam geçişi zorlukları, iş stresi, ilişki sorunları ve kişisel gelişim konularında çalışıyorum. Hem
+                  yüz yüze hem de online platformda, yetişkinlerin ruhsal sağlığını güçlendirmek
                   ve yaşam kalitelerini artırmak için bireyselleştirilmiş yaklaşımlar geliştiriyorum. MMPI
                   testleri ile kapsamlı kişilik değerlendirmeleri yaparak, her bireye özgü terapi süreçleri
                   tasarlıyorum.
@@ -62,6 +58,14 @@ export function AboutSection() {
                   yaklaşımla destekliyorum. MMPI ve Objektif Çocuk Testleri ile detaylı değerlendirmeler
                   yaparak, aile katılımını güçlendirerek daha etkili ve kalıcı sonuçlar elde etmeyi
                   hedefliyorum.
+                </p>
+                <p className="m-0">
+                  <Link
+                    href="/hakkimda"
+                    className="text-[#5B3E9E] hover:text-[#4A2E8E] font-semibold underline underline-offset-4"
+                  >
+                    Eğitimim ve çalışma yaklaşımım hakkında daha fazla bilgi
+                  </Link>
                 </p>
               </div>
             </FadeIn>

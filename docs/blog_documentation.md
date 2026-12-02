@@ -86,6 +86,23 @@ Daha detaylı alt başlıklar için üç diyez (`###`) kullanabilirsiniz.
 
 ---
 
+## 🗓️ Haftalık Otomatik Taslak ve `draft` Alanı
+
+Claude masaüstü uygulamasında tanımlı **haftalık zamanlanmış görev**, `docs/blog_topic_queue.md`
+dosyasındaki sıradaki konuyu alıp `src/content/blog/` altına bir taslak yazar. Görev hiçbir
+zaman commit/push yapmaz.
+
+*   Taslak, frontmatter'da **`draft: true`** ile gelir. `draft: true` olan yazı production
+    build'e girmez (sayfa, liste, sitemap ve RSS dahil) — yanlışlıkla push edilse bile
+    yayınlanmaz. `npm run dev` ile önizlenebilir.
+*   **Yayınlamak için:** (1) yazıyı okuyup düzeltin, (2) kuyruk dosyasındaki görsel brief'ine
+    göre görseli üretip `public/images/blog/<slug>.webp` olarak ekleyin (en az 1200×630),
+    (3) `draft: true` satırını silin ve `date` alanını yayın gününe çekin, (4) `public/llms.txt`
+    içindeki "Blog Yazıları" listesine yazının satırını ekleyin, (5) commit + push.
+*   Konu sırasını değiştirmek veya konu eklemek için `docs/blog_topic_queue.md` düzenlenir.
+
+---
+
 ## 🔍 SEO ve Performans Özellikleri
 
 Geliştirilen bu blog sistemi, arama motorlarında maksimum görünürlük elde etmek için aşağıdaki SEO standartlarını otomatik olarak uygular:
@@ -103,11 +120,23 @@ Geliştirilen bu blog sistemi, arama motorlarında maksimum görünürlük elde 
 ## 📈 İçerik Yayınlama Rutini ve Tavsiyeler
 
 *   **Frekans:** İlk 2 ay boyunca haftada **2 yazı**, sonraki aylarda ise haftada **1 yazı** olacak şekilde düzenli paylaşım yapılmalıdır.
-*   **İç Bağlantılar:** Yazıların içinden kliniğin sunduğu hizmet sayfalarına (artık her hizmetin
-    kendi sayfası var — Örn: `[otizm ve özel eğitim desteği](/hizmetler/otizm-ozel-egitim)`,
-    `[depresyon terapisi](/hizmetler/depresyon-terapisi)`) yönlendirmeler yaparak ziyaretçiyi
-    sitede tutun ve o hizmet sayfasına SEO değeri aktarın. Tüm hizmet slug'ları için
+*   **İç Bağlantılar:** Yazıların içinden sitedeki hizmet sayfalarına (Örn:
+    `[bireysel terapi](/hizmetler/bireysel-terapi)`,
+    `[çocuk ve ergen psikolojisi](/hizmetler/cocuk-ergen-psikolojisi)`) yönlendirmeler yaparak
+    ziyaretçiyi sitede tutun ve o hizmet sayfasına SEO değeri aktarın. Tüm hizmet slug'ları için
     `src/lib/services.ts` dosyasına bakın.
+*   **Mevzuata Uygun Dil:** Reklam Kurulu, internet sitesinde veya Instagram hesabında
+    hastalık adlarını hizmet alanı olarak sayan kişi ve kuruluşlara ceza/durdurma vermiştir
+    (2022/329 kişisel site; 2021/2307 merkez sitesi + Instagram; 2025/3548 Instagram). Bu
+    yüzden sitede şu kurallar geçerlidir:
+    *   Hizmet sayfaları ve tanıtım metinleri tanı adı saymaz ("depresyon terapisi",
+        "anksiyete tedavisi", "otizm desteği" yok); sunulan iş gündelik dille anlatılır.
+    *   Tanı adları yalnızca blog yazılarında, bilgilendirme amacıyla geçer. Yazı "bu
+        hastalığı tedavi ediyorum" demez; tanı ve ilacın hekimin alanı olduğunu belirtir.
+    *   Kullanılmayacak ifadeler: "uzman psikolog", "klinik psikolog", "kliniğimiz/kliniğimde",
+        "tedavi ediyorum", "tanı koyuyorum", "özel eğitim programı", "aile/çift danışmanlığı",
+        danışan yorumu, fiyat, başarı oranı, "garanti".
+    *   Yer bilgisi: "online" ve "İzmit'te yüz yüze" denir; mekân türü belirtilmez.
 *   **Yazı Uzunluğu:** Sağlık ve psikoloji aramalarında derinlikli içerikler tercih edilir. Yazıların en az **800-1500 kelime** arasında olmasına özen gösterin.
 
 ---

@@ -13,16 +13,17 @@ export function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div className="max-[767px]:flex max-[767px]:flex-col max-[767px]:items-center">
             <div>
-              <h1 className="text-[3.5rem] font-bold text-text-dark mb-5 leading-[1.2] max-[375px]:text-3xl max-[375px]:mb-[15px] max-[480px]:text-[2.3rem] max-[767px]:text-[2.5rem] max-[896px]:text-[3.2rem]">
-                Psikolog Asya Özcan
+              {/* Name + local intent live in one H1; the span keeps the old subtitle look */}
+              <h1 className="text-[3.5rem] font-bold text-text-dark mb-[30px] leading-[1.2] max-[375px]:text-3xl max-[375px]:mb-5 max-[480px]:text-[2.3rem] max-[767px]:text-[2.5rem] max-[896px]:text-[3.2rem] max-h-[600px]:landscape:mb-[15px]">
+                Psikolog Asya Özcan{' '}
+                <span className="block mt-5 text-[1.5rem] text-[#2C3E50]/90 font-medium leading-[1.4] max-[375px]:text-[1rem] max-[375px]:mt-[15px] max-[480px]:text-[1.1rem] max-[767px]:text-[1.3rem] max-h-[600px]:landscape:text-[1rem]">
+                  İzmit&apos;te Çocuk, Ergen ve Yetişkin Psikoloğu
+                </span>
               </h1>
-              <p className="text-[1.5rem] text-[#2C3E50]/90 mb-[30px] font-medium max-[375px]:text-[1rem] max-[375px]:mb-5 max-[480px]:text-[1.1rem] max-[767px]:text-[1.3rem] max-h-[600px]:landscape:text-[1rem] max-h-[600px]:landscape:mb-[15px]">
-                Psikolog & Danışman
-              </p>
               <p className="text-lg text-text-dark leading-[1.6] mb-8 max-w-[550px] max-[375px]:text-[0.9rem] max-[375px]:mb-[25px] max-[480px]:text-[0.95rem] max-[575px]:text-base max-[767px]:text-base max-h-[600px]:landscape:text-[0.9rem] max-h-[600px]:landscape:mb-5">
-                İzmit merkezli kliniğimizde ve online platformda, çocuk, genç ve yetişkin
-                ruh sağlığı alanında uzmanlaşmış hizmet sunuyorum. Özel eğitim, gelişimsel bozukluklar,
-                depresyon ve anksiyete konularında size destek oluyorum.
+                Çocuk, genç ve yetişkinlerle online ve İzmit&apos;te yüz yüze görüşmeler
+                yapıyorum. Duygusal zorlanmalar, kaygı, çocukluk ve ergenlik dönemi sorunları ile
+                gelişimsel konularda size destek oluyorum.
               </p>
               <div className="flex flex-wrap items-center gap-4 max-[575px]:flex-col max-[575px]:items-stretch max-[767px]:justify-center">
                 <a

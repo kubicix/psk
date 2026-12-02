@@ -11,14 +11,14 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'Hizmetler | Psikolojik Destek ve Terapi',
   description:
-    'Psikolog Asya Özcan\'ın İzmit ve online sunduğu hizmetler: bireysel terapi, çocuk ve ergen psikolojisi, depresyon ve anksiyete terapisi, otizm desteği, MMPI testleri.',
+    'Psikolog Asya Özcan\'ın İzmit ve online sunduğu hizmetler: bireysel terapi, çocuk ve ergen psikolojisi, online terapi, gelişimsel değerlendirme, MMPI testleri.',
   alternates: {
     canonical: `${SITE_URL}/hizmetler`,
   },
   openGraph: {
     title: 'Hizmetler | Psikolog Asya Özcan',
     description:
-      'Bireysel terapi, çocuk ve ergen psikolojisi, depresyon ve anksiyete terapisi, online terapi, otizm desteği ve MMPI testleri.',
+      'Bireysel terapi, çocuk ve ergen psikolojisi, online terapi, gelişimsel değerlendirme ve MMPI testleri.',
     type: 'website',
     url: `${SITE_URL}/hizmetler`,
     siteName: 'Psikolog Asya Özcan',
@@ -69,7 +69,7 @@ export default function ServicesIndexPage() {
             Psikolojik Destek Hizmetleri
           </h1>
           <p className="text-text-light text-lg max-w-[680px] mx-auto max-[767px]:text-base">
-            İzmit merkezli klinikte yüz yüze veya Türkiye&apos;nin her yerinden online olarak;
+            Türkiye&apos;nin her yerinden online veya İzmit&apos;te yüz yüze olarak;
             çocuk, genç ve yetişkin ruh sağlığı alanında sunduğum hizmetler.
           </p>
         </div>
@@ -110,7 +110,7 @@ export default function ServicesIndexPage() {
               Hangi hizmetin size uygun olduğundan emin değil misiniz? Birlikte değerlendirelim.
             </p>
             <Link
-              href="/#contact"
+              href="/iletisim"
               className="inline-block bg-accent hover:bg-opacity-95 text-white font-semibold py-3.5 px-[35px] rounded-[30px] transition-all duration-300 shadow-[0_4px_15px_rgba(147,112,219,0.3)] hover:-translate-y-[3px] hover:shadow-[0_8px_25px_rgba(147,112,219,0.5)] no-underline"
             >
               İletişime Geç

@@ -27,6 +27,26 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 31536000,
   },
+  // Service pages retired in the 2026-12 wording clean-up; keep their URLs alive.
+  async redirects() {
+    return [
+      {
+        source: "/hizmetler/depresyon-terapisi",
+        destination: "/hizmetler/bireysel-terapi",
+        permanent: true,
+      },
+      {
+        source: "/hizmetler/anksiyete-terapisi",
+        destination: "/hizmetler/bireysel-terapi",
+        permanent: true,
+      },
+      {
+        source: "/hizmetler/otizm-ozel-egitim",
+        destination: "/hizmetler/gelisimsel-degerlendirme",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

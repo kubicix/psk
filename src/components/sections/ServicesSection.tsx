@@ -53,14 +53,14 @@ export function ServicesSection() {
                       Hizmet Lokasyonları
                     </h3>
                     <p className="text-[#5B3E9E] font-semibold m-0">
-                      İzmit Merkez Klinik & Online Platform
+                      Online Platform & İzmit Merkez
                     </p>
                   </div>
                 </div>
 
                 <p className="text-text-light text-base leading-[1.6] mb-5">
-                  İzmit merkezindeki kliniğimizde yüz yüze görüşmeler ve güvenli online
-                  platformumuzda uzaktan seanslar sunuyorum. Kocaeli ve çevre illerdeki danışanlarım için
+                  Görüşmeleri güvenli online platformda ve talep hâlinde İzmit merkezde yüz
+                  yüze yapıyorum. Kocaeli ve çevre illerdeki danışanlarım için
                   esnek randevu seçenekleri mevcuttur. İngilizce ve Almanca dillerinde de hizmet
                   verebiliyorum.
                 </p>
@@ -73,7 +73,7 @@ export function ServicesSection() {
                       allowFullScreen
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
-                      title="Psikolog Asya Özcan Klinik Konumu (İzmit / Kocaeli Haritası)"
+                      title="İzmit / Kocaeli Haritası"
                     />
                   </div>
                 </div>

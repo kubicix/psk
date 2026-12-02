@@ -12,6 +12,7 @@ import { BlogCard } from '@/components/blog/BlogCard';
 import { SubPageNavbar } from '@/components/layout/SubPageNavbar';
 import { Footer } from '@/components/layout/Footer';
 import { SITE_URL } from '@/lib/constants';
+import { SERVICE_PAGES } from '@/lib/services';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     title: post.title,
     description: post.description,
     keywords: post.tags,
-    authors: [{ name: post.author, url: SITE_URL }],
+    authors: [{ name: post.author, url: `${SITE_URL}/hakkimda` }],
     openGraph: {
       title: post.title,
       description: post.description,
@@ -83,6 +84,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     })
     .slice(0, 2);
 
+  // Services that list this post in `relatedPostSlugs` (reverse lookup — no per-post upkeep)
+  const relatedServices = SERVICE_PAGES.filter((s) => s.relatedPostSlugs.includes(post.slug));
+
   const schemas = [
     {
       '@context': 'https://schema.org',
@@ -97,17 +101,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         '@id': `${SITE_URL}/#person`,
         name: post.author,
         jobTitle: 'Psikolog',
-        url: SITE_URL,
+        url: `${SITE_URL}/hakkimda`,
       },
-      publisher: {
-        '@type': 'Organization',
-        name: 'Psikolog Asya Özcan',
-        url: SITE_URL,
-        logo: {
-          '@type': 'ImageObject',
-          url: `${SITE_URL}/images/logo.webp`,
-        },
-      },
+      publisher: { '@id': SITE_URL },
       datePublished: post.date,
       dateModified: post.updated || post.date,
       mainEntityOfPage: {
@@ -169,6 +165,26 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               zorluklar için bir ruh sağlığı uzmanına başvurmanızı öneririm.
             </p>
 
+            {relatedServices.length > 0 && (
+              <section className="mt-10">
+                <h2 className="text-[1.35rem] font-bold text-text-dark mb-5">Görüşme Seçenekleri</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {relatedServices.map((service) => (
+                    <Link
+                      key={service.slug}
+                      href={`/hizmetler/${service.slug}`}
+                      className="block bg-white rounded-[16px] p-5 border border-[rgba(230,230,250,0.7)] shadow-[0_3px_15px_rgba(0,0,0,0.06)] no-underline hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(147,112,219,0.18)] transition-all duration-300"
+                    >
+                      <span className="block font-semibold text-text-dark mb-2">{service.title}</span>
+                      <span className="block text-sm text-text-light leading-[1.6]">
+                        {service.shortDescription}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* Author Bio */}
             <AuthorBio />
 
@@ -178,10 +194,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 Profesyonel Destek mi Arıyorsunuz?
               </h2>
               <p className="text-text-light text-sm mb-5 max-w-[400px] mx-auto">
-                Online veya yüz yüze terapi seansları için randevu alabilirsiniz.
+                İzmit&apos;te yüz yüze veya online görüşme için randevu talebi oluşturabilirsiniz.
               </p>
               <Link
-                href="/#contact"
+                href="/iletisim"
                 className="inline-block relative overflow-hidden bg-accent hover:bg-opacity-95 text-white font-semibold py-3.5 px-[35px] rounded-[30px] transition-all duration-300 shadow-[0_4px_15px_rgba(147,112,219,0.3)] hover:-translate-y-[3px] hover:shadow-[0_8px_25px_rgba(147,112,219,0.5)] active:translate-y-[-1px] no-underline text-sm"
               >
                 İletişime Geç

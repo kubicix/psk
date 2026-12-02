@@ -25,8 +25,12 @@ No test suite exists. Verify changes via `npm run build` (catches TS/route error
 
 2. **Blog posts** (`/blog/[slug]`) — MDX files in `src/content/blog/`, read via Node `fs` at build time (`src/lib/blog.ts`, using `gray-matter` for frontmatter). Fully static, no admin UI. Adding a post = adding a `.mdx` file with the right frontmatter. Full authoring rules (slug/filename must match, no H1 in body, `.webp` images only, tag reuse for "related posts" matching, description length, etc.) are documented in `docs/blog_documentation.md` — read it before adding or editing posts.
 
+   `draft: true` in frontmatter keeps a post out of production builds (`src/lib/blog.ts`); a weekly scheduled task writes drafts from `docs/blog_topic_queue.md` and never commits. `public/llms.txt` is a static file — add a line there when a post or page is published.
+
+**Standalone pages:** `/hakkimda` (ProfilePage, the Person entity's home — blog author links point here) and `/iletisim` (ContactPage, reuses `ContactForm` + `ContactInfo`). Every route must set its own `alternates.canonical`; the root layout's canonical is the home URL and is inherited otherwise.
+
 **SEO/metadata is centralized and structural, not per-page boilerplate:**
-- `src/lib/constants.ts` holds `SITE_URL`, `GBP_URL` (Google Business Profile), nav links, services summary, testimonials, contact info — single source of truth referenced across metadata, schema, and sitemap generation.
+- `src/lib/constants.ts` holds `SITE_URL`, `GBP_URL` (Google Business Profile), nav links, services summary, contact info — single source of truth referenced across metadata, schema, and sitemap generation.
 - `src/app/layout.tsx` emits the root JSON-LD `@graph` (Psychologist + Person + WebSite).
 - `src/app/hizmetler/[slug]/page.tsx` emits per-page JSON-LD (Service + BreadcrumbList + FAQPage) built from the service's own data — pattern to follow if adding new dynamic route types.
 - `src/app/sitemap.ts` and `src/app/feed.xml/route.ts` auto-derive from `getAllPosts()` / `getAllServiceSlugs()` — new content appears without touching these files. `sitemap.ts`'s `lastModified` for static pages intentionally uses the latest post date rather than build time, to avoid noisy "changed every build" signals — preserve that pattern if adding static routes.

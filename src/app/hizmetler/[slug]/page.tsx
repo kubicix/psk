@@ -172,11 +172,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="p-8 bg-gradient-to-br from-primary to-bg-light rounded-[20px] text-center border border-[rgba(230,230,250,0.5)] max-[575px]:p-5 mb-12">
               <h2 className="text-xl font-bold text-text-dark mb-3">Randevu Almak İster misiniz?</h2>
               <p className="text-text-light text-sm mb-5 max-w-[440px] mx-auto">
-                {service.title} için İzmit&apos;teki kliniğimizde yüz yüze veya online görüşme
+                {service.title} için online veya İzmit&apos;te yüz yüze görüşme
                 planlayabiliriz. Sorularınız için iletişime geçmekten çekinmeyin.
               </p>
               <Link
-                href="/#contact"
+                href="/iletisim"
                 className="inline-block bg-accent hover:bg-opacity-95 text-white font-semibold py-3.5 px-[35px] rounded-[30px] transition-all duration-300 shadow-[0_4px_15px_rgba(147,112,219,0.3)] hover:-translate-y-[3px] hover:shadow-[0_8px_25px_rgba(147,112,219,0.5)] no-underline text-sm"
               >
                 İletişime Geç

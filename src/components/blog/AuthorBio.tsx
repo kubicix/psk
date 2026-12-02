@@ -17,11 +17,11 @@ export function AuthorBio() {
           <h3 className="text-lg font-bold text-text-dark mb-1">Psikolog Asya Özcan</h3>
           <p className="text-text-light text-sm leading-[1.7] max-w-[500px] mb-2">
             Fenerbahçe Üniversitesi Psikoloji Bölümü onur derecesi mezunu; sertifikalı MMPI ve
-            Objektif Çocuk Testleri uygulayıcısı. İzmit merkezli kliniğinde ve online platformda
-            çocuk, genç ve yetişkin psikolojisi alanlarında hizmet vermektedir.
+            Objektif Çocuk Testleri uygulayıcısı. Online ve İzmit&apos;te yüz yüze olarak çocuk,
+            genç ve yetişkin psikolojisi alanlarında hizmet vermektedir.
           </p>
           <p className="text-sm m-0">
-            <Link href="/#about" className="text-accent font-medium no-underline hover:underline">
+            <Link href="/hakkimda" className="text-accent font-medium no-underline hover:underline">
               Hakkımda daha fazla bilgi
             </Link>
             <span className="text-text-light mx-2">·</span>

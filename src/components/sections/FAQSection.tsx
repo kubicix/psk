@@ -12,7 +12,7 @@ export const HOME_FAQS = [
   {
     question: 'Hangi yaş gruplarıyla çalışıyorsunuz?',
     answer:
-      'Çocuk, ergen ve yetişkinlerle çalışıyorum. Çocuklarda okul fobisi, davranış sorunları ve gelişimsel destek; ergenlerde sınav kaygısı ve kimlik arayışı; yetişkinlerde depresyon, anksiyete ve yaşam zorlukları en sık çalıştığım alanlardır.',
+      'Çocuk, ergen ve yetişkinlerle çalışıyorum. Çocuklarda okula uyum, davranış sorunları ve gelişimsel destek; ergenlerde sınav stresi ve kimlik arayışı; yetişkinlerde stres, duygusal zorlanmalar ve yaşam geçişleri en sık çalıştığım alanlardır.',
   },
   {
     question: 'Online terapi mi yüz yüze terapi mi daha uygun?',

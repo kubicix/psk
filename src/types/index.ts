@@ -12,20 +12,6 @@ export interface Service {
   href: string;
 }
 
-export interface Testimonial {
-  quote: string;
-  author: string;
-}
-
-export interface GoogleReview {
-  initial: string;
-  bgColor: 'bg-purple' | 'bg-teal';
-  authorName: string;
-  score: string;
-  time: string;
-  text: string;
-}
-
 export interface ContactItem {
   icon: IconDefinition;
   title: string;

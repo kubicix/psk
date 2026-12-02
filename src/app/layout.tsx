@@ -19,6 +19,7 @@ const inter = Inter({
 });
 
 const OG_IMAGE = `${SITE_URL}/images/og-default.jpg`;
+const HOME_TITLE = 'İzmit Psikolog Asya Özcan | Çocuk ve Yetişkin Psikoloğu';
 
 const schemaData = {
   '@context': 'https://schema.org',
@@ -28,7 +29,7 @@ const schemaData = {
       '@id': SITE_URL,
       name: 'Psikolog Asya Özcan',
       description:
-        'İzmit / Kocaeli merkezli psikolog. Çocuk, genç ve yetişkin psikolojisi, otizm ve özel eğitim desteği, depresyon ve anksiyete terapisi, online terapi, MMPI ve objektif testler.',
+        'İzmit / Kocaeli merkezli psikolog. Çocuk, ergen ve yetişkinlerle online ve yüz yüze görüşme; bireysel görüşmeler, çocuk ve ergen psikolojisi, gelişimsel destek, MMPI ve objektif testler.',
       image: `${SITE_URL}/images/asyaozcanpp.webp`,
       logo: `${SITE_URL}/images/logo.webp`,
       url: SITE_URL,
@@ -70,7 +71,8 @@ const schemaData = {
       name: 'Asya Özcan',
       jobTitle: 'Psikolog',
       image: `${SITE_URL}/images/asyaozcanpp.webp`,
-      url: SITE_URL,
+      url: `${SITE_URL}/hakkimda`,
+      mainEntityOfPage: `${SITE_URL}/hakkimda`,
       worksFor: { '@id': SITE_URL },
       alumniOf: {
         '@type': 'CollegeOrUniversity',
@@ -79,10 +81,8 @@ const schemaData = {
       knowsAbout: [
         'Çocuk psikolojisi',
         'Ergen psikolojisi',
-        'Depresyon',
-        'Anksiyete bozuklukları',
-        'Otizm spektrum bozukluğu',
-        'Özel eğitim',
+        'Yetişkin psikolojisi',
+        'Gelişimsel değerlendirme',
         'MMPI',
         'Online terapi',
       ],
@@ -106,23 +106,22 @@ const schemaData = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Psikolog Asya Özcan | İzmit Çocuk ve Yetişkin Psikoloğu',
+    default: HOME_TITLE,
     template: '%s | Psikolog Asya Özcan',
   },
   description:
-    'Psikolog Asya Özcan - İzmit merkezli psikolog. Çocuk psikolojisi, otizm, depresyon, anksiyete tedavisi. Online ve yüz yüze terapi seansları. MMPI testleri.',
+    'İzmit\'te psikolog arıyorsanız: Psikolog Asya Özcan çocuk, ergen ve yetişkinlere yüz yüze ve online psikolojik destek sunar. Bireysel terapi, çocuk ve ergen psikolojisi, MMPI.',
   keywords: [
-    'psikolog',
-    'çocuk psikoloğu',
-    'İzmit',
-    'Kocaeli',
-    'otizm',
-    'depresyon',
-    'anksiyete',
-    'online terapi',
-    'MMPI',
+    'izmit psikolog',
+    'kocaeli psikolog',
+    'izmit çocuk psikoloğu',
+    'izmit ergen psikoloğu',
+    'online psikolog',
+    'bireysel terapi',
+    'gelişimsel değerlendirme',
+    'MMPI testi',
   ],
-  authors: [{ name: 'Psikolog Asya Özcan', url: SITE_URL }],
+  authors: [{ name: 'Psikolog Asya Özcan', url: `${SITE_URL}/hakkimda` }],
   creator: 'Psikolog Asya Özcan',
   robots: {
     index: true,
@@ -143,25 +142,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: SITE_URL,
-    title: 'Psikolog Asya Özcan | İzmit Çocuk ve Yetişkin Psikoloğu',
+    title: HOME_TITLE,
     description:
-      'İzmit merkezli psikolog. Çocuk psikolojisi, otizm spektrum bozukluğu, depresyon ve anksiyete tedavisi. Online ve yüz yüze terapi seansları.',
+      'İzmit\'te çocuk, ergen ve yetişkin psikoloğu. Bireysel terapi, çocuk ve ergen psikolojisi, gelişimsel değerlendirme ve MMPI. Yüz yüze ve online görüşme.',
     images: [
       {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'Psikolog Asya Özcan - İzmit Çocuk ve Yetişkin Psikoloğu',
+        alt: 'İzmit Psikolog Asya Özcan - Çocuk ve Yetişkin Psikoloğu',
       },
     ],
     siteName: 'Psikolog Asya Özcan',
     locale: 'tr_TR',
   },
+  // No title/description here on purpose: Next fills them from each page's own
+  // openGraph block. Setting them at the root made every sub-page tweet the home title.
   twitter: {
     card: 'summary_large_image',
-    title: 'Psikolog Asya Özcan | İzmit Çocuk ve Yetişkin Psikoloğu',
-    description:
-      'İzmit merkezli psikolog. Çocuk psikolojisi, otizm, depresyon ve anksiyete tedavisi. Online ve yüz yüze terapi seansları.',
     images: [OG_IMAGE],
   },
   other: {

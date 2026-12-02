@@ -46,8 +46,13 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
         </span>
         <span className="flex items-center gap-2">
           <FontAwesomeIcon icon={faCalendarAlt} className="h-3.5 w-3.5 text-accent opacity-60" />
-          {formatDate(post.date)}
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
         </span>
+        {post.updated && post.updated !== post.date && (
+          <span>
+            Güncelleme: <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+          </span>
+        )}
         <span className="flex items-center gap-2">
           <FontAwesomeIcon icon={faClock} className="h-3.5 w-3.5 text-accent opacity-60" />
           {post.readingTime}

@@ -6,6 +6,14 @@ import { BlogPost, BlogPostMeta } from '@/types/blog';
 const BLOG_DIR = path.join(process.cwd(), 'src', 'content', 'blog');
 
 /**
+ * `draft: true` in frontmatter keeps a post out of production builds (pages, lists,
+ * sitemap, feed). Drafts stay visible in `npm run dev` for review.
+ */
+function isHiddenDraft(data: { draft?: unknown }): boolean {
+  return data.draft === true && process.env.NODE_ENV === 'production';
+}
+
+/**
  * Get all blog post slugs for static path generation
  */
 export function getAllPostSlugs(): string[] {
@@ -13,7 +21,8 @@ export function getAllPostSlugs(): string[] {
   const files = fs.readdirSync(BLOG_DIR);
   return files
     .filter((file) => file.endsWith('.mdx'))
-    .map((file) => file.replace(/\.mdx$/, ''));
+    .map((file) => file.replace(/\.mdx$/, ''))
+    .filter((slug) => getPostMeta(slug) !== null);
 }
 
 /**
@@ -34,6 +43,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
 
   const fileContent = fs.readFileSync(filePath, 'utf-8');
   const { data, content } = matter(fileContent);
+  if (isHiddenDraft(data)) return null;
 
   return {
     title: data.title,
@@ -62,6 +72,7 @@ function getPostMeta(slug: string): BlogPostMeta | null {
 
   const fileContent = fs.readFileSync(filePath, 'utf-8');
   const { data, content } = matter(fileContent);
+  if (isHiddenDraft(data)) return null;
 
   return {
     title: data.title,

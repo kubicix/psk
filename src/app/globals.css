@@ -98,15 +98,3 @@ section:not(#home) {
     scroll-behavior: auto !important;
   }
 }
-
-/* Testimonial Quote Mark */
-.testimonial-card-quote::before {
-  content: '"';
-  position: absolute;
-  top: 15px;
-  left: 25px;
-  font-size: 4rem;
-  color: rgba(147, 112, 219, 0.1);
-  font-family: Georgia, serif;
-  line-height: 1;
-}

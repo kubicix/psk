@@ -29,6 +29,12 @@ export function SubPageNavbar() {
 
         <div className="flex items-center gap-4 max-[480px]:gap-3">
           <Link
+            href="/hakkimda"
+            className="text-text-dark font-medium text-sm no-underline hover:text-accent transition-colors duration-300 max-[480px]:hidden"
+          >
+            Hakkımda
+          </Link>
+          <Link
             href="/hizmetler"
             className="text-text-dark font-medium text-sm no-underline hover:text-accent transition-colors duration-300"
           >
@@ -41,7 +47,7 @@ export function SubPageNavbar() {
             Blog
           </Link>
           <Link
-            href="/#contact"
+            href="/iletisim"
             className="inline-block bg-accent text-white font-medium text-sm no-underline py-2 px-4 rounded-[20px] hover:bg-opacity-90 transition-all duration-300 max-[480px]:px-3"
           >
             Randevu Al

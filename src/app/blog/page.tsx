@@ -10,11 +10,11 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'Blog | Psikoloji ve Ruh Sağlığı Yazıları',
   description:
-    'Psikolog Asya Özcan tarafından yazılan çocuk psikolojisi, depresyon, anksiyete, online terapi ve ruh sağlığı konularında uzman blog yazıları.',
+    'Psikolog Asya Özcan tarafından yazılan çocuk psikolojisi, depresyon, anksiyete, online terapi ve ruh sağlığı konularında bilgilendirici blog yazıları.',
   openGraph: {
     title: 'Blog | Psikolog Asya Özcan',
     description:
-      'Çocuk psikolojisi, depresyon, anksiyete, online terapi ve ruh sağlığı konularında uzman psikolog yazıları.',
+      'Çocuk psikolojisi, depresyon, anksiyete, online terapi ve ruh sağlığı konularında psikolog yazıları.',
     type: 'website',
     url: `${SITE_URL}/blog`,
     siteName: 'Psikolog Asya Özcan',
@@ -36,7 +36,7 @@ export default function BlogPage() {
       '@id': `${SITE_URL}/blog`,
       name: 'Psikolog Asya Özcan Blog',
       description:
-        'Çocuk psikolojisi, depresyon, anksiyete, online terapi ve ruh sağlığı konularında uzman psikolog yazıları.',
+        'Çocuk psikolojisi, depresyon, anksiyete, online terapi ve ruh sağlığı konularında psikolog yazıları.',
       url: `${SITE_URL}/blog`,
       inLanguage: 'tr-TR',
       publisher: { '@id': SITE_URL },
@@ -80,7 +80,7 @@ export default function BlogPage() {
             Psikoloji Blog
           </h1>
           <p className="text-text-light text-lg max-w-[600px] mx-auto max-[767px]:text-base">
-            Psikoloji, ruh sağlığı ve kişisel gelişim hakkında uzman görüşleri ve rehber yazılar
+            Psikoloji, ruh sağlığı ve kişisel gelişim hakkında bilgilendirici yazılar ve rehberler
           </p>
         </div>
       </section>
