@@ -6,9 +6,12 @@ import { formatDate } from '@/lib/blog';
 
 interface BlogCardProps {
   post: BlogPostMeta;
+  /** Heading level of the title, so each page keeps an unbroken heading order. */
+  headingLevel?: 'h2' | 'h3';
 }
 
-export function BlogCard({ post }: BlogCardProps) {
+export function BlogCard({ post, headingLevel = 'h3' }: BlogCardProps) {
+  const Heading = headingLevel;
   return (
     <article className="group relative flex h-full flex-col">
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-panel border border-line bg-bg-light">
@@ -29,14 +32,14 @@ export function BlogCard({ post }: BlogCardProps) {
       </ul>
 
       {/* Title: its link is stretched over the whole card, so the card is one large target */}
-      <h3 className="mt-2 text-xl font-semibold leading-snug text-text-dark">
+      <Heading className="mt-2 text-xl font-semibold leading-snug text-text-dark">
         <Link
           href={`/blog/${post.slug}`}
           className="text-inherit no-underline after:absolute after:inset-0 after:content-[''] group-hover:text-accent-deep group-hover:underline"
         >
           {post.title}
         </Link>
-      </h3>
+      </Heading>
 
       <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-[1.65] text-text-light">
         {post.description}

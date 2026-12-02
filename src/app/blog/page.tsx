@@ -87,7 +87,7 @@ export default function BlogPage() {
             ) : (
               <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
                 {posts.map((post) => (
-                  <BlogCard key={post.slug} post={post} />
+                  <BlogCard key={post.slug} post={post} headingLevel="h2" />
                 ))}
               </div>
             )}
