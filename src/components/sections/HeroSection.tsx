@@ -9,10 +9,10 @@ export function HeroSection() {
       aria-label="Ana Bölüm"
       className="bg-primary pb-[clamp(2.5rem,7vw,5rem)] pt-[calc(var(--spacing-header)+clamp(1.5rem,5vw,4.5rem))]"
     >
-      <div className="shell grid gap-x-14 gap-y-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-        {/* Portrait: small beside the name on phones, a full column on wide screens.
+      <div className="shell grid gap-x-10 gap-y-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center lg:gap-x-14">
+        {/* Portrait: small above the name on phones, its own column from tablet up.
             No entrance animation or filter on it; it is the priority image of the page. */}
-        <div className="lg:order-2">
+        <div className="md:order-2">
           <Image
             src="/images/asyaozcanpp.webp"
             alt="Psikolog Asya Özcan"
@@ -21,8 +21,8 @@ export function HeroSection() {
             priority
             fetchPriority="high"
             quality={75}
-            sizes="(min-width: 1024px) 360px, 112px"
-            className="h-28 w-28 rounded-panel border-4 border-white object-cover object-[center_20%] lg:h-[22.5rem] lg:w-[22.5rem] lg:rounded-[1.75rem] lg:border-[6px]"
+            sizes="(min-width: 1024px) 360px, (min-width: 768px) 240px, 112px"
+            className="h-28 w-28 rounded-panel border-4 border-white object-cover object-[center_20%] md:h-60 md:w-60 lg:h-[22.5rem] lg:w-[22.5rem] lg:rounded-[1.75rem] lg:border-[6px]"
           />
         </div>
 

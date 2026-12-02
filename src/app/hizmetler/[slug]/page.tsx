@@ -103,108 +103,111 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
       <SubPageNavbar current="/hizmetler" />
 
-      <PageHeader
-        narrow
-        crumbs={[
-          { label: 'Ana Sayfa', href: '/' },
-          { label: 'Hizmetler', href: '/hizmetler' },
-          { label: service.title },
-        ]}
-        title={service.title}
-      >
-        {service.intro.map((paragraph, i) => (
-          <p key={i}>{paragraph}</p>
-        ))}
-      </PageHeader>
+      <main>
+        <PageHeader
+          narrow
+          crumbs={[
+            { label: 'Ana Sayfa', href: '/' },
+            { label: 'Hizmetler', href: '/hizmetler' },
+            { label: service.title },
+          ]}
+          title={service.title}
+        >
+          {service.intro.map((paragraph, i) => (
+            <p key={i}>{paragraph}</p>
+          ))}
+        </PageHeader>
 
-      <article className="bg-white py-section">
-        <div className="shell">
-          <div className="mx-auto max-w-[44rem]">
-            {service.sections.map((section) => (
-              <section key={section.heading} className="mb-12">
-                <h2 className="mb-4 text-heading font-semibold text-text-dark">
-                  {section.heading}
-                </h2>
-                {section.paragraphs.map((paragraph, i) => (
-                  <p key={i} className="mb-4 leading-[1.75] text-text-light">
-                    {paragraph}
-                  </p>
-                ))}
-                {section.list && (
-                  <ul className="m-0 list-none space-y-3 p-0">
-                    {section.list.map((item) => (
-                      <li key={item} className="flex items-start gap-3 leading-[1.75] text-text-light">
-                        <FontAwesomeIcon icon={faCheck} className="mt-1.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            ))}
+        <article className="bg-white py-section">
+          <div className="shell">
+            <div className="mx-auto max-w-[44rem]">
+              {service.sections.map((section) => (
+                <section key={section.heading} className="mb-12">
+                  <h2 className="mb-4 text-heading font-semibold text-text-dark">
+                    {section.heading}
+                  </h2>
+                  {section.paragraphs.map((paragraph, i) => (
+                    <p key={i} className="mb-4 leading-[1.75] text-text-light">
+                      {paragraph}
+                    </p>
+                  ))}
+                  {section.list && (
+                    <ul className="m-0 list-none space-y-3 p-0">
+                      {section.list.map((item) => (
+                        <li key={item} className="flex items-start gap-3 leading-[1.75] text-text-light">
+                          <FontAwesomeIcon icon={faCheck} className="mt-1.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
 
-            <section className="mb-12">
-              <h2 className="mb-4 text-heading font-semibold text-text-dark">
-                Sıkça Sorulan Sorular
-              </h2>
-              <div className="border-t border-line">
-                {service.faqs.map((faq) => (
-                  <details key={faq.question} className="group border-b border-line">
-                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-text-dark hover:text-accent-deep">
-                      {faq.question}
-                      <span aria-hidden className="shrink-0 text-xl leading-none font-bold text-accent-deep transition-transform duration-200 group-open:rotate-45">+</span>
-                    </summary>
-                    <p className="m-0 pb-5 leading-[1.75] text-text-light">{faq.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
-
-            <CtaPanel title="Randevu Almak İster misiniz?" className="mb-12">
-              {service.title}{' '}için online veya İzmit&apos;te yüz yüze görüşme
-              planlayabiliriz. Sorularınız için iletişime geçmekten çekinmeyin.
-            </CtaPanel>
-
-            {relatedServices.length > 0 && (
               <section className="mb-12">
-                <h2 className="mb-4 text-heading font-semibold text-text-dark">İlgili Hizmetler</h2>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                  {relatedServices.map((related) => (
-                    <Link
-                      key={related.slug}
-                      href={`/hizmetler/${related.slug}`}
-                      className="block rounded-panel border border-line bg-white p-5 no-underline transition-colors duration-150 hover:border-accent-deep"
-                    >
-                      <span className="mb-1 block font-semibold text-text-dark">{related.title}</span>
-                      <span className="block text-[0.9375rem] leading-[1.6] text-text-light">
-                        {related.shortDescription}
-                      </span>
-                    </Link>
+                <h2 className="mb-4 text-heading font-semibold text-text-dark">
+                  Sıkça Sorulan Sorular
+                </h2>
+                <div className="border-t border-line">
+                  {service.faqs.map((faq) => (
+                    <details key={faq.question} className="group border-b border-line">
+                      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-text-dark hover:text-accent-deep">
+                        {faq.question}
+                        <span aria-hidden className="shrink-0 text-xl leading-none font-bold text-accent-deep transition-transform duration-200 group-open:rotate-45">+</span>
+                      </summary>
+                      <p className="m-0 pb-5 leading-[1.75] text-text-light">{faq.answer}</p>
+                    </details>
                   ))}
                 </div>
               </section>
-            )}
 
-            {relatedPosts.length > 0 && (
-              <section>
-                <h2 className="mb-4 text-heading font-semibold text-text-dark">Blog&apos;dan İlgili Yazılar</h2>
-                <ul className="m-0 list-none border-t border-line p-0">
-                  {relatedPosts.map((post) => (
-                    <li key={post.slug} className="border-b border-line">
+              <CtaPanel title="Randevu Almak İster misiniz?" className="mb-12">
+                {service.title}{' '}için online veya İzmit&apos;te yüz yüze görüşme
+                planlayabiliriz. Sorularınız için iletişime geçmekten çekinmeyin.
+              </CtaPanel>
+
+              {relatedServices.length > 0 && (
+                <section className="mb-12">
+                  <h2 className="mb-4 text-heading font-semibold text-text-dark">İlgili Hizmetler</h2>
+                  {/* Stacked: three columns inside the 44rem reading column left ~14rem per tile */}
+                  <div className="grid grid-cols-1 gap-3">
+                    {relatedServices.map((related) => (
                       <Link
-                        href={`/blog/${post.slug}`}
-                        className="flex min-h-12 items-center py-2.5 font-semibold text-accent-deep no-underline underline-offset-4 hover:text-accent-deeper hover:underline"
+                        key={related.slug}
+                        href={`/hizmetler/${related.slug}`}
+                        className="block rounded-panel border border-line bg-white p-5 no-underline transition-colors duration-150 hover:border-accent-deep"
                       >
-                        {post.title}
+                        <span className="mb-1 block font-semibold text-text-dark">{related.title}</span>
+                        <span className="block text-[0.9375rem] leading-[1.6] text-text-light">
+                          {related.shortDescription}
+                        </span>
                       </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {relatedPosts.length > 0 && (
+                <section>
+                  <h2 className="mb-4 text-heading font-semibold text-text-dark">Blog&apos;dan İlgili Yazılar</h2>
+                  <ul className="m-0 list-none border-t border-line p-0">
+                    {relatedPosts.map((post) => (
+                      <li key={post.slug} className="border-b border-line">
+                        <Link
+                          href={`/blog/${post.slug}`}
+                          className="flex min-h-12 items-center py-2.5 font-semibold text-accent-deep no-underline underline-offset-4 hover:text-accent-deeper hover:underline"
+                        >
+                          {post.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+      </main>
 
       <Footer />
     </>

@@ -33,9 +33,17 @@ export function ContactInfo({ headingLevel = 'h3' }: ContactInfoProps) {
                     href={item.href}
                     target={item.title === 'Instagram' ? '_blank' : undefined}
                     rel={item.title === 'Instagram' ? 'noopener noreferrer' : undefined}
-                    className="link inline-flex min-h-11 items-center break-all"
+                    className="link inline-block py-2.5 [overflow-wrap:anywhere]"
                   >
-                    {item.content}
+                    {/* Lets a long e-mail address wrap before the @ instead of mid-word */}
+                    {item.href.startsWith('mailto:') ? (
+                      <>
+                        {item.content.split('@')[0]}
+                        <wbr />@{item.content.split('@')[1]}
+                      </>
+                    ) : (
+                      item.content
+                    )}
                   </a>
                 ) : (
                   <span className="whitespace-pre-line">{item.content}</span>

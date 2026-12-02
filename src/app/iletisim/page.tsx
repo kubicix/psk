@@ -74,64 +74,66 @@ export default function ContactPage() {
 
       <SubPageNavbar current="/iletisim" />
 
-      <PageHeader
-        crumbs={[{ label: 'Ana Sayfa', href: '/' }, { label: 'İletişim' }]}
-        title="İletişim ve Randevu"
-      >
-        <p>
-          İzmit&apos;te yüz yüze veya Türkiye&apos;nin her yerinden online görüşme için randevu
-          talebinizi iletebilirsiniz.
-        </p>
-      </PageHeader>
+      <main>
+        <PageHeader
+          crumbs={[{ label: 'Ana Sayfa', href: '/' }, { label: 'İletişim' }]}
+          title="İletişim ve Randevu"
+        >
+          <p>
+            İzmit&apos;te yüz yüze veya Türkiye&apos;nin her yerinden online görüşme için randevu
+            talebinizi iletebilirsiniz.
+          </p>
+        </PageHeader>
 
-      <section className="bg-white pb-section pt-[clamp(1.5rem,4vw,3rem)]">
-        <div className="shell">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-8">
-            <ContactForm headingLevel="h2" />
-            <ContactInfo headingLevel="h2" />
+        <section className="bg-white pb-section pt-[clamp(1.5rem,4vw,3rem)]">
+          <div className="shell">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-8">
+              <ContactForm headingLevel="h2" />
+              <ContactInfo headingLevel="h2" />
+            </div>
+
+            <div className="mt-14 max-w-[44rem]">
+              <h2 className="mb-6 text-title font-semibold text-text-dark">
+                Randevu Süreci Nasıl İşler?
+              </h2>
+              <ol className="m-0 list-none border-t border-line p-0">
+                {STEPS.map((step, index) => (
+                  <li key={step.title} className="flex items-start gap-4 border-b border-line py-5">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-accent-deep"
+                    >
+                      {index + 1}
+                    </span>
+                    <div>
+                      <h3 className="mb-1 text-lg font-semibold text-text-dark">{step.title}</h3>
+                      <p className="m-0 text-text-light">{step.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <p className="mt-10 rounded-control border border-line bg-bg-light p-4 text-[0.9375rem] leading-[1.7] text-text-light">
+                <strong className="text-text-dark">Acil durumlar:</strong>{' '}Bu sayfa acil destek hattı
+                değildir. Kendinize veya bir başkasına zarar verme riski varsa lütfen 112 Acil Çağrı
+                Merkezi&apos;ni arayın ya da en yakın acil servise başvurun.
+              </p>
+
+              <p className="mt-8 text-text-light">
+                Hangi desteğin size uygun olduğundan emin değilseniz{' '}
+                <Link href="/hizmetler" className="link">
+                  hizmetler sayfasını
+                </Link>{' '}
+                inceleyebilir veya{' '}
+                <Link href="/hakkimda" className="link">
+                  çalışma yaklaşımım
+                </Link>{' '}
+                hakkında bilgi alabilirsiniz.
+              </p>
+            </div>
           </div>
-
-          <div className="mt-14 max-w-[44rem]">
-            <h2 className="mb-6 text-title font-semibold text-text-dark">
-              Randevu Süreci Nasıl İşler?
-            </h2>
-            <ol className="m-0 list-none border-t border-line p-0">
-              {STEPS.map((step, index) => (
-                <li key={step.title} className="flex items-start gap-4 border-b border-line py-5">
-                  <span
-                    aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-accent-deep"
-                  >
-                    {index + 1}
-                  </span>
-                  <div>
-                    <h3 className="mb-1 text-lg font-semibold text-text-dark">{step.title}</h3>
-                    <p className="m-0 text-text-light">{step.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            <p className="mt-10 rounded-control border border-line bg-bg-light p-4 text-[0.9375rem] leading-[1.7] text-text-light">
-              <strong className="text-text-dark">Acil durumlar:</strong>{' '}Bu sayfa acil destek hattı
-              değildir. Kendinize veya bir başkasına zarar verme riski varsa lütfen 112 Acil Çağrı
-              Merkezi&apos;ni arayın ya da en yakın acil servise başvurun.
-            </p>
-
-            <p className="mt-8 text-text-light">
-              Hangi desteğin size uygun olduğundan emin değilseniz{' '}
-              <Link href="/hizmetler" className="link">
-                hizmetler sayfasını
-              </Link>{' '}
-              inceleyebilir veya{' '}
-              <Link href="/hakkimda" className="link">
-                çalışma yaklaşımım
-              </Link>{' '}
-              hakkında bilgi alabilirsiniz.
-            </p>
-          </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
     </>

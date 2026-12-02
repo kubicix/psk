@@ -56,7 +56,7 @@ export function SubPageNavbar({ current }: SubPageNavbarProps) {
           <Link
             href="/iletisim"
             aria-current={current === '/iletisim' ? 'page' : undefined}
-            className="btn btn-tonal btn-sm ml-2"
+            className="btn btn-secondary btn-sm ml-2"
           >
             Randevu Al
           </Link>
@@ -85,7 +85,7 @@ export function SubPageNavbar({ current }: SubPageNavbarProps) {
               <Link
                 href="/iletisim"
                 aria-current={current === '/iletisim' ? 'page' : undefined}
-                className="btn btn-tonal btn-sm my-2"
+                className="btn btn-secondary btn-sm my-2"
               >
                 Randevu Al
               </Link>

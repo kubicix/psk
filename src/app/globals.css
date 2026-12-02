@@ -139,16 +139,6 @@
     color: var(--color-accent-deeper);
   }
 
-  .btn-tonal {
-    background-color: var(--color-primary);
-    color: var(--color-accent-deep);
-  }
-
-  .btn-tonal:hover {
-    background-color: color-mix(in srgb, var(--color-primary), var(--color-accent) 14%);
-    color: var(--color-accent-deeper);
-  }
-
   .btn-sm {
     min-height: 2.75rem;
     padding: 0.5rem 1rem;
