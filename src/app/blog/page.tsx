@@ -67,31 +67,33 @@ export default function BlogPage() {
 
       <SubPageNavbar current="/blog" />
 
-      <PageHeader
-        crumbs={[{ label: 'Ana Sayfa', href: '/' }, { label: 'Blog' }]}
-        title="Psikoloji Blog"
-      >
-        <p>
-          Psikoloji, ruh sağlığı ve kişisel gelişim hakkında bilgilendirici yazılar ve rehberler
-        </p>
-      </PageHeader>
+      <main>
+        <PageHeader
+          crumbs={[{ label: 'Ana Sayfa', href: '/' }, { label: 'Blog' }]}
+          title="Psikoloji Blog"
+        >
+          <p>
+            Psikoloji, ruh sağlığı ve kişisel gelişim hakkında bilgilendirici yazılar ve rehberler
+          </p>
+        </PageHeader>
 
-      {/* Blog Posts Grid */}
-      <section className="bg-white py-section">
-        <div className="shell">
-          {posts.length === 0 ? (
-            <p className="text-lead text-text-light">
-              Henüz blog yazısı bulunmamaktadır. Yakında yeni içerikler eklenecektir.
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-              {posts.map((post) => (
-                <BlogCard key={post.slug} post={post} />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+        {/* Blog Posts Grid */}
+        <section className="bg-white py-section">
+          <div className="shell">
+            {posts.length === 0 ? (
+              <p className="text-lead text-text-light">
+                Henüz blog yazısı bulunmamaktadır. Yakında yeni içerikler eklenecektir.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+                {posts.map((post) => (
+                  <BlogCard key={post.slug} post={post} />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </>

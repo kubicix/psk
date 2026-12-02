@@ -132,118 +132,120 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       <SubPageNavbar current="/blog" />
 
-      {/* Article Content */}
-      <article className="pb-section pt-[calc(var(--spacing-header)+clamp(0.75rem,3vw,2.5rem))]">
-        <div className="shell">
-          <div className="mx-auto max-w-[44rem]">
-            <BlogPostHeader post={post} />
+      <main>
+        {/* Article Content */}
+        <article className="pb-section pt-[calc(var(--spacing-header)+clamp(0.75rem,3vw,2.5rem))]">
+          <div className="shell">
+            <div className="mx-auto max-w-[44rem]">
+              <BlogPostHeader post={post} />
 
-            {/* MDX Content */}
-            <div className="prose max-w-none md:prose-lg
-              prose-headings:text-text-dark prose-headings:font-semibold
-              prose-h2:text-heading prose-h2:mt-10 prose-h2:mb-4
-              prose-h3:text-[1.25rem] prose-h3:mt-8 prose-h3:mb-3
-              prose-p:text-text-light prose-p:leading-[1.75] prose-p:mb-5
-              prose-a:text-accent-deep prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-accent-deeper
-              prose-strong:text-text-dark prose-strong:font-semibold
-              prose-ul:text-text-light prose-ul:leading-[1.75]
-              prose-ol:text-text-light prose-ol:leading-[1.75]
-              prose-li:mb-2
-              prose-blockquote:border-l-4 prose-blockquote:border-accent prose-blockquote:bg-bg-light prose-blockquote:py-3 prose-blockquote:px-5 prose-blockquote:rounded-r-control prose-blockquote:text-text-light prose-blockquote:italic
-              prose-table:w-full
-              prose-th:bg-bg-light prose-th:text-text-dark prose-th:font-semibold prose-th:p-3 prose-th:text-left
-              prose-td:p-3 prose-td:border-b prose-td:border-line
-              prose-hr:border-line prose-hr:my-10
-              prose-code:text-accent-deep prose-code:bg-bg-light prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
-            ">
-              <MDXRemote source={post.content} />
-            </div>
+              {/* MDX Content */}
+              <div className="prose max-w-none md:prose-lg
+                prose-headings:text-text-dark prose-headings:font-semibold
+                prose-h2:text-heading prose-h2:mt-10 prose-h2:mb-4
+                prose-h3:text-[1.25rem] prose-h3:mt-8 prose-h3:mb-3
+                prose-p:text-text-light prose-p:leading-[1.75] prose-p:mb-5
+                prose-a:text-accent-deep prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-accent-deeper
+                prose-strong:text-text-dark prose-strong:font-semibold
+                prose-ul:text-text-light prose-ul:leading-[1.75]
+                prose-ol:text-text-light prose-ol:leading-[1.75]
+                prose-li:mb-2
+                prose-blockquote:border-l-4 prose-blockquote:border-accent prose-blockquote:bg-bg-light prose-blockquote:py-3 prose-blockquote:px-5 prose-blockquote:rounded-r-control prose-blockquote:text-text-light prose-blockquote:italic
+                prose-table:w-full
+                prose-th:bg-bg-light prose-th:text-text-dark prose-th:font-semibold prose-th:p-3 prose-th:text-left
+                prose-td:p-3 prose-td:border-b prose-td:border-line
+                prose-hr:border-line prose-hr:my-10
+                prose-code:text-accent-deep prose-code:bg-bg-light prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
+              ">
+                <MDXRemote source={post.content} />
+              </div>
 
-            {/* Medical Disclaimer */}
-            <p className="mt-10 rounded-control border border-line bg-bg-light p-4 text-[0.9375rem] leading-[1.7] text-text-light">
-              <strong className="text-text-dark">Not:</strong> Bu yazı bilgilendirme amaçlıdır;
-              psikolojik değerlendirme, tanı veya tedavi önerisi yerine geçmez. Yaşadığınız
-              zorluklar için bir ruh sağlığı uzmanına başvurmanızı öneririm.
-            </p>
+              {/* Medical Disclaimer */}
+              <p className="mt-10 rounded-control border border-line bg-bg-light p-4 text-[0.9375rem] leading-[1.7] text-text-light">
+                <strong className="text-text-dark">Not:</strong> Bu yazı bilgilendirme amaçlıdır;
+                psikolojik değerlendirme, tanı veya tedavi önerisi yerine geçmez. Yaşadığınız
+                zorluklar için bir ruh sağlığı uzmanına başvurmanızı öneririm.
+              </p>
 
-            {relatedServices.length > 0 && (
-              <section className="mt-10">
-                <h2 className="mb-4 text-heading font-semibold text-text-dark">Görüşme Seçenekleri</h2>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {relatedServices.map((service) => (
+              {relatedServices.length > 0 && (
+                <section className="mt-10">
+                  <h2 className="mb-4 text-heading font-semibold text-text-dark">Görüşme Seçenekleri</h2>
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {relatedServices.map((service) => (
+                      <Link
+                        key={service.slug}
+                        href={`/hizmetler/${service.slug}`}
+                        className="block rounded-panel border border-line bg-white p-5 no-underline transition-colors duration-150 hover:border-accent-deep"
+                      >
+                        <span className="mb-1 block font-semibold text-text-dark">{service.title}</span>
+                        <span className="block text-[0.9375rem] leading-[1.6] text-text-light">
+                          {service.shortDescription}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {/* Author Bio */}
+              <AuthorBio />
+
+              {/* CTA Section */}
+              <CtaPanel title="Profesyonel Destek mi Arıyorsunuz?" className="mt-10">
+                İzmit&apos;te yüz yüze veya online görüşme için randevu talebi oluşturabilirsiniz.
+              </CtaPanel>
+
+              {/* Previous / Next Navigation */}
+              {(previousPost || nextPost) && (
+                <nav aria-label="Yazı gezinmesi" className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {previousPost ? (
                     <Link
-                      key={service.slug}
-                      href={`/hizmetler/${service.slug}`}
+                      href={`/blog/${previousPost.slug}`}
                       className="block rounded-panel border border-line bg-white p-5 no-underline transition-colors duration-150 hover:border-accent-deep"
                     >
-                      <span className="mb-1 block font-semibold text-text-dark">{service.title}</span>
-                      <span className="block text-[0.9375rem] leading-[1.6] text-text-light">
-                        {service.shortDescription}
+                      <span className="mb-2 flex items-center gap-2 text-sm text-text-light">
+                        <FontAwesomeIcon icon={faArrowLeft} className="h-3 w-3" aria-hidden="true" />
+                        Önceki Yazı
+                      </span>
+                      <span className="block text-[0.9375rem] font-semibold leading-[1.5] text-text-dark">
+                        {previousPost.title}
                       </span>
                     </Link>
-                  ))}
-                </div>
-              </section>
-            )}
+                  ) : (
+                    <span aria-hidden />
+                  )}
+                  {nextPost && (
+                    <Link
+                      href={`/blog/${nextPost.slug}`}
+                      className="block rounded-panel border border-line bg-white p-5 text-right no-underline transition-colors duration-150 hover:border-accent-deep"
+                    >
+                      <span className="mb-2 flex items-center justify-end gap-2 text-sm text-text-light">
+                        Sonraki Yazı
+                        <FontAwesomeIcon icon={faArrowRight} className="h-3 w-3" aria-hidden="true" />
+                      </span>
+                      <span className="block text-[0.9375rem] font-semibold leading-[1.5] text-text-dark">
+                        {nextPost.title}
+                      </span>
+                    </Link>
+                  )}
+                </nav>
+              )}
 
-            {/* Author Bio */}
-            <AuthorBio />
-
-            {/* CTA Section */}
-            <CtaPanel title="Profesyonel Destek mi Arıyorsunuz?" className="mt-10">
-              İzmit&apos;te yüz yüze veya online görüşme için randevu talebi oluşturabilirsiniz.
-            </CtaPanel>
-
-            {/* Previous / Next Navigation */}
-            {(previousPost || nextPost) && (
-              <nav aria-label="Yazı gezinmesi" className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
-                {previousPost ? (
-                  <Link
-                    href={`/blog/${previousPost.slug}`}
-                    className="block rounded-panel border border-line bg-white p-5 no-underline transition-colors duration-150 hover:border-accent-deep"
-                  >
-                    <span className="mb-2 flex items-center gap-2 text-sm text-text-light">
-                      <FontAwesomeIcon icon={faArrowLeft} className="h-3 w-3" aria-hidden="true" />
-                      Önceki Yazı
-                    </span>
-                    <span className="block text-[0.9375rem] font-semibold leading-[1.5] text-text-dark">
-                      {previousPost.title}
-                    </span>
-                  </Link>
-                ) : (
-                  <span aria-hidden />
-                )}
-                {nextPost && (
-                  <Link
-                    href={`/blog/${nextPost.slug}`}
-                    className="block rounded-panel border border-line bg-white p-5 text-right no-underline transition-colors duration-150 hover:border-accent-deep"
-                  >
-                    <span className="mb-2 flex items-center justify-end gap-2 text-sm text-text-light">
-                      Sonraki Yazı
-                      <FontAwesomeIcon icon={faArrowRight} className="h-3 w-3" aria-hidden="true" />
-                    </span>
-                    <span className="block text-[0.9375rem] font-semibold leading-[1.5] text-text-dark">
-                      {nextPost.title}
-                    </span>
-                  </Link>
-                )}
-              </nav>
-            )}
-
-            {/* Related Posts */}
-            {relatedPosts.length > 0 && (
-              <section className="mt-14">
-                <h2 className="mb-6 text-heading font-semibold text-text-dark">İlgili Yazılar</h2>
-                <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2">
-                  {relatedPosts.map((related) => (
-                    <BlogCard key={related.slug} post={related} />
-                  ))}
-                </div>
-              </section>
-            )}
+              {/* Related Posts */}
+              {relatedPosts.length > 0 && (
+                <section className="mt-14">
+                  <h2 className="mb-6 text-heading font-semibold text-text-dark">İlgili Yazılar</h2>
+                  <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2">
+                    {relatedPosts.map((related) => (
+                      <BlogCard key={related.slug} post={related} />
+                    ))}
+                  </div>
+                </section>
+              )}
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+      </main>
 
       <Footer />
     </>

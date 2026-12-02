@@ -20,6 +20,8 @@ export default function NotFound() {
           <p className="mt-4 max-w-[34rem] text-lead text-text-light">
             Aradığınız sayfa taşınmış veya kaldırılmış olabilir.
           </p>
+          {/* Keeps the heading order unbroken before the footer's h3 column titles */}
+          <h2 className="sr-only">Sayfalar</h2>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link href="/" className="btn btn-primary">
               Ana Sayfa
