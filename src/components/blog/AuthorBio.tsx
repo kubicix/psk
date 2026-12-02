@@ -4,28 +4,27 @@ import Image from 'next/image';
 
 export function AuthorBio() {
   return (
-    <div className="mt-12 pt-8 border-t border-[rgba(147,112,219,0.15)]">
-      <div className="flex items-start gap-5 max-[575px]:flex-col max-[575px]:items-center max-[575px]:text-center">
+    <div className="mt-12 border-t border-line pt-8">
+      <div className="flex items-start gap-4">
         <Image
           src="/images/asyaozcanpp.webp"
           alt="Psikolog Asya Özcan"
           width={64}
           height={64}
-          className="w-16 h-16 rounded-full object-cover object-[center_20%] border-2 border-[rgba(147,112,219,0.3)] shrink-0"
+          className="h-16 w-16 shrink-0 rounded-control object-cover object-[center_20%]"
         />
         <div>
-          <h3 className="text-lg font-bold text-text-dark mb-1">Psikolog Asya Özcan</h3>
-          <p className="text-text-light text-sm leading-[1.7] max-w-[500px] mb-2">
+          <h3 className="mb-1 text-lg font-semibold text-text-dark">Psikolog Asya Özcan</h3>
+          <p className="m-0 max-w-[34rem] text-[0.9375rem] leading-[1.7] text-text-light">
             Fenerbahçe Üniversitesi Psikoloji Bölümü onur derecesi mezunu; sertifikalı MMPI ve
             Objektif Çocuk Testleri uygulayıcısı. Online ve İzmit&apos;te yüz yüze olarak çocuk,
             genç ve yetişkin psikolojisi alanlarında hizmet vermektedir.
           </p>
-          <p className="text-sm m-0">
-            <Link href="/hakkimda" className="text-accent font-medium no-underline hover:underline">
+          <p className="m-0 flex flex-wrap gap-x-5 text-[0.9375rem]">
+            <Link href="/hakkimda" className="link inline-flex min-h-11 items-center">
               Hakkımda daha fazla bilgi
             </Link>
-            <span className="text-text-light mx-2">·</span>
-            <Link href="/hizmetler" className="text-accent font-medium no-underline hover:underline">
+            <Link href="/hizmetler" className="link inline-flex min-h-11 items-center">
               Hizmetler
             </Link>
           </p>

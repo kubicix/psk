@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faClock, faCalendarAlt, faUser } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { BlogPost } from '@/types/blog';
 import { formatDate } from '@/lib/blog';
 
@@ -11,52 +11,39 @@ interface BlogPostHeaderProps {
 
 export function BlogPostHeader({ post }: BlogPostHeaderProps) {
   return (
-    <header className="mb-10">
+    <header className="mb-8">
       {/* Back Link */}
       <Link
         href="/blog"
-        className="inline-flex items-center gap-2 text-accent font-medium text-sm no-underline mb-8 group hover:gap-3 transition-all duration-300"
+        className="mb-3 inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-accent-deep no-underline underline-offset-4 hover:text-accent-deeper hover:underline"
       >
-        <FontAwesomeIcon icon={faArrowLeft} className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
+        <FontAwesomeIcon icon={faArrowLeft} className="h-3.5 w-3.5" aria-hidden="true" />
         Tüm Yazılar
       </Link>
 
       {/* Tags */}
-      <div className="flex flex-wrap gap-2 mb-5">
+      <ul className="m-0 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 text-sm font-medium text-accent-deep">
         {post.tags.map((tag) => (
-          <span
-            key={tag}
-            className="inline-block text-xs font-medium px-3 py-1.5 rounded-full bg-[rgba(147,112,219,0.08)] text-accent"
-          >
-            {tag}
-          </span>
+          <li key={tag}>{tag}</li>
         ))}
-      </div>
+      </ul>
 
       {/* Title */}
-      <h1 className="text-[2.5rem] font-bold text-text-dark leading-[1.3] mb-6 max-[767px]:text-[1.8rem] max-[480px]:text-[1.5rem]">
-        {post.title}
-      </h1>
+      <h1 className="mt-2 text-page font-semibold text-text-dark">{post.title}</h1>
 
       {/* Meta */}
-      <div className="flex flex-wrap items-center gap-5 text-sm text-text-light pb-8 border-b border-[rgba(0,0,0,0.06)]">
-        <span className="flex items-center gap-2">
-          <FontAwesomeIcon icon={faUser} className="h-3.5 w-3.5 text-accent opacity-60" />
-          {post.author}
-        </span>
-        <span className="flex items-center gap-2">
-          <FontAwesomeIcon icon={faCalendarAlt} className="h-3.5 w-3.5 text-accent opacity-60" />
+      {/* Every item carries a left rule; the negative margin clips the one that starts a line */}
+      <div className="mt-5 overflow-hidden border-b border-line pb-6 text-sm text-text-light">
+        <div className="-ml-[calc(1rem+1px)] flex flex-wrap gap-y-1 [&>*]:border-l [&>*]:border-line [&>*]:px-4">
+          <span>{post.author}</span>
           <time dateTime={post.date}>{formatDate(post.date)}</time>
-        </span>
-        {post.updated && post.updated !== post.date && (
-          <span>
-            Güncelleme: <time dateTime={post.updated}>{formatDate(post.updated)}</time>
-          </span>
-        )}
-        <span className="flex items-center gap-2">
-          <FontAwesomeIcon icon={faClock} className="h-3.5 w-3.5 text-accent opacity-60" />
-          {post.readingTime}
-        </span>
+          {post.updated && post.updated !== post.date && (
+            <span>
+              Güncelleme: <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+            </span>
+          )}
+          <span>{post.readingTime}</span>
+        </div>
       </div>
     </header>
   );

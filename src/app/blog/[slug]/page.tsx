@@ -10,6 +10,7 @@ import { BlogPostHeader } from '@/components/blog/BlogPostHeader';
 import { AuthorBio } from '@/components/blog/AuthorBio';
 import { BlogCard } from '@/components/blog/BlogCard';
 import { SubPageNavbar } from '@/components/layout/SubPageNavbar';
+import { CtaPanel } from '@/components/ui/CtaPanel';
 import { Footer } from '@/components/layout/Footer';
 import { SITE_URL } from '@/lib/constants';
 import { SERVICE_PAGES } from '@/lib/services';
@@ -129,37 +130,37 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }}
       />
 
-      <SubPageNavbar />
+      <SubPageNavbar current="/blog" />
 
       {/* Article Content */}
-      <article className="pt-[100px] pb-20 max-[767px]:pt-[90px] max-[767px]:pb-12">
-        <div className="container mx-auto px-4">
-          <div className="max-w-[780px] mx-auto">
+      <article className="pb-section pt-[calc(var(--spacing-header)+clamp(0.75rem,3vw,2.5rem))]">
+        <div className="shell">
+          <div className="mx-auto max-w-[44rem]">
             <BlogPostHeader post={post} />
 
             {/* MDX Content */}
-            <div className="prose prose-lg max-w-none
-              prose-headings:text-text-dark prose-headings:font-bold
-              prose-h2:text-[1.6rem] prose-h2:mt-10 prose-h2:mb-4
+            <div className="prose max-w-none md:prose-lg
+              prose-headings:text-text-dark prose-headings:font-semibold
+              prose-h2:text-heading prose-h2:mt-10 prose-h2:mb-4
               prose-h3:text-[1.25rem] prose-h3:mt-8 prose-h3:mb-3
-              prose-p:text-text-light prose-p:leading-[1.8] prose-p:mb-5
-              prose-a:text-accent prose-a:no-underline hover:prose-a:underline
+              prose-p:text-text-light prose-p:leading-[1.75] prose-p:mb-5
+              prose-a:text-accent-deep prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-accent-deeper
               prose-strong:text-text-dark prose-strong:font-semibold
-              prose-ul:text-text-light prose-ul:leading-[1.8]
-              prose-ol:text-text-light prose-ol:leading-[1.8]
+              prose-ul:text-text-light prose-ul:leading-[1.75]
+              prose-ol:text-text-light prose-ol:leading-[1.75]
               prose-li:mb-2
-              prose-blockquote:border-l-4 prose-blockquote:border-accent prose-blockquote:bg-[rgba(147,112,219,0.04)] prose-blockquote:py-3 prose-blockquote:px-5 prose-blockquote:rounded-r-lg prose-blockquote:text-text-light prose-blockquote:italic
+              prose-blockquote:border-l-4 prose-blockquote:border-accent prose-blockquote:bg-bg-light prose-blockquote:py-3 prose-blockquote:px-5 prose-blockquote:rounded-r-control prose-blockquote:text-text-light prose-blockquote:italic
               prose-table:w-full
-              prose-th:bg-[rgba(147,112,219,0.08)] prose-th:text-text-dark prose-th:font-semibold prose-th:p-3 prose-th:text-left
-              prose-td:p-3 prose-td:border-b prose-td:border-[rgba(0,0,0,0.06)]
-              prose-hr:border-[rgba(147,112,219,0.15)] prose-hr:my-10
-              prose-code:text-accent prose-code:bg-[rgba(147,112,219,0.06)] prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
+              prose-th:bg-bg-light prose-th:text-text-dark prose-th:font-semibold prose-th:p-3 prose-th:text-left
+              prose-td:p-3 prose-td:border-b prose-td:border-line
+              prose-hr:border-line prose-hr:my-10
+              prose-code:text-accent-deep prose-code:bg-bg-light prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
             ">
               <MDXRemote source={post.content} />
             </div>
 
             {/* Medical Disclaimer */}
-            <p className="mt-10 p-4 bg-bg-light rounded-[12px] text-text-light text-sm leading-[1.7] border border-[rgba(230,230,250,0.7)]">
+            <p className="mt-10 rounded-control border border-line bg-bg-light p-4 text-[0.9375rem] leading-[1.7] text-text-light">
               <strong className="text-text-dark">Not:</strong> Bu yazı bilgilendirme amaçlıdır;
               psikolojik değerlendirme, tanı veya tedavi önerisi yerine geçmez. Yaşadığınız
               zorluklar için bir ruh sağlığı uzmanına başvurmanızı öneririm.
@@ -167,16 +168,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
             {relatedServices.length > 0 && (
               <section className="mt-10">
-                <h2 className="text-[1.35rem] font-bold text-text-dark mb-5">Görüşme Seçenekleri</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <h2 className="mb-4 text-heading font-semibold text-text-dark">Görüşme Seçenekleri</h2>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {relatedServices.map((service) => (
                     <Link
                       key={service.slug}
                       href={`/hizmetler/${service.slug}`}
-                      className="block bg-white rounded-[16px] p-5 border border-[rgba(230,230,250,0.7)] shadow-[0_3px_15px_rgba(0,0,0,0.06)] no-underline hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(147,112,219,0.18)] transition-all duration-300"
+                      className="block rounded-panel border border-line bg-white p-5 no-underline transition-colors duration-150 hover:border-accent-deep"
                     >
-                      <span className="block font-semibold text-text-dark mb-2">{service.title}</span>
-                      <span className="block text-sm text-text-light leading-[1.6]">
+                      <span className="mb-1 block font-semibold text-text-dark">{service.title}</span>
+                      <span className="block text-[0.9375rem] leading-[1.6] text-text-light">
                         {service.shortDescription}
                       </span>
                     </Link>
@@ -189,34 +190,23 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <AuthorBio />
 
             {/* CTA Section */}
-            <div className="mt-12 p-8 bg-gradient-to-br from-primary to-bg-light rounded-[20px] text-center border border-[rgba(230,230,250,0.5)] max-[575px]:p-5">
-              <h2 className="text-xl font-bold text-text-dark mb-3">
-                Profesyonel Destek mi Arıyorsunuz?
-              </h2>
-              <p className="text-text-light text-sm mb-5 max-w-[400px] mx-auto">
-                İzmit&apos;te yüz yüze veya online görüşme için randevu talebi oluşturabilirsiniz.
-              </p>
-              <Link
-                href="/iletisim"
-                className="inline-block relative overflow-hidden bg-accent hover:bg-opacity-95 text-white font-semibold py-3.5 px-[35px] rounded-[30px] transition-all duration-300 shadow-[0_4px_15px_rgba(147,112,219,0.3)] hover:-translate-y-[3px] hover:shadow-[0_8px_25px_rgba(147,112,219,0.5)] active:translate-y-[-1px] no-underline text-sm"
-              >
-                İletişime Geç
-              </Link>
-            </div>
+            <CtaPanel title="Profesyonel Destek mi Arıyorsunuz?" className="mt-10">
+              İzmit&apos;te yüz yüze veya online görüşme için randevu talebi oluşturabilirsiniz.
+            </CtaPanel>
 
             {/* Previous / Next Navigation */}
             {(previousPost || nextPost) && (
-              <nav aria-label="Yazı gezinmesi" className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <nav aria-label="Yazı gezinmesi" className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
                 {previousPost ? (
                   <Link
                     href={`/blog/${previousPost.slug}`}
-                    className="block p-5 bg-white rounded-[16px] border border-[rgba(230,230,250,0.7)] shadow-[0_3px_15px_rgba(0,0,0,0.06)] no-underline hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(147,112,219,0.18)] transition-all duration-300"
+                    className="block rounded-panel border border-line bg-white p-5 no-underline transition-colors duration-150 hover:border-accent-deep"
                   >
-                    <span className="flex items-center gap-2 text-xs text-text-light mb-2">
-                      <FontAwesomeIcon icon={faArrowLeft} className="h-3 w-3" />
+                    <span className="mb-2 flex items-center gap-2 text-sm text-text-light">
+                      <FontAwesomeIcon icon={faArrowLeft} className="h-3 w-3" aria-hidden="true" />
                       Önceki Yazı
                     </span>
-                    <span className="block font-semibold text-text-dark text-sm leading-[1.5]">
+                    <span className="block text-[0.9375rem] font-semibold leading-[1.5] text-text-dark">
                       {previousPost.title}
                     </span>
                   </Link>
@@ -226,13 +216,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 {nextPost && (
                   <Link
                     href={`/blog/${nextPost.slug}`}
-                    className="block p-5 bg-white rounded-[16px] border border-[rgba(230,230,250,0.7)] shadow-[0_3px_15px_rgba(0,0,0,0.06)] no-underline hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(147,112,219,0.18)] transition-all duration-300 text-right"
+                    className="block rounded-panel border border-line bg-white p-5 text-right no-underline transition-colors duration-150 hover:border-accent-deep"
                   >
-                    <span className="flex items-center justify-end gap-2 text-xs text-text-light mb-2">
+                    <span className="mb-2 flex items-center justify-end gap-2 text-sm text-text-light">
                       Sonraki Yazı
-                      <FontAwesomeIcon icon={faArrowRight} className="h-3 w-3" />
+                      <FontAwesomeIcon icon={faArrowRight} className="h-3 w-3" aria-hidden="true" />
                     </span>
-                    <span className="block font-semibold text-text-dark text-sm leading-[1.5]">
+                    <span className="block text-[0.9375rem] font-semibold leading-[1.5] text-text-dark">
                       {nextPost.title}
                     </span>
                   </Link>
@@ -243,10 +233,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {/* Related Posts */}
             {relatedPosts.length > 0 && (
               <section className="mt-14">
-                <h2 className="text-[1.35rem] font-bold text-text-dark mb-6">İlgili Yazılar</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {relatedPosts.map((related, index) => (
-                    <BlogCard key={related.slug} post={related} index={index} />
+                <h2 className="mb-6 text-heading font-semibold text-text-dark">İlgili Yazılar</h2>
+                <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2">
+                  {relatedPosts.map((related) => (
+                    <BlogCard key={related.slug} post={related} />
                   ))}
                 </div>
               </section>
