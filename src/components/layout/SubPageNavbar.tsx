@@ -1,58 +1,97 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { MenuIcon } from '@/components/ui/MenuIcon';
 
-export function SubPageNavbar() {
+const LINKS = [
+  { href: '/hakkimda', label: 'Hakkımda' },
+  { href: '/hizmetler', label: 'Hizmetler' },
+  { href: '/blog', label: 'Blog' },
+];
+
+interface SubPageNavbarProps {
+  /** Path of the section the current page belongs to, e.g. "/hizmetler". */
+  current?: string;
+}
+
+export function SubPageNavbar({ current }: SubPageNavbarProps) {
+  const linkClass = (href: string) =>
+    `flex min-h-11 items-center rounded-control px-3 font-medium no-underline transition-colors duration-150 ${
+      current === href
+        ? 'bg-primary text-accent-deep'
+        : 'text-text-dark hover:bg-bg-light hover:text-accent-deep'
+    }`;
+
   return (
     <nav
       aria-label="Site navigasyonu"
-      className="fixed top-0 left-0 right-0 z-50 bg-white shadow-[0_2px_20px_rgba(0,0,0,0.05)] backdrop-blur-[10px] min-h-[70px] flex items-center"
+      className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white"
     >
-      <div className="container mx-auto px-4 flex items-center justify-between">
-        <Link
-          href="/"
-          className="flex items-center text-accent font-semibold text-xl max-[767px]:text-lg group no-underline"
-        >
-          <div className="relative h-10 w-10 mr-3 overflow-hidden transition-transform duration-300 group-hover:scale-110 max-[767px]:h-[35px] max-[767px]:w-[35px] max-[767px]:mr-2.5">
-            <Image
-              src="/images/logo.webp"
-              alt="Psikolog Asya Özcan Logo"
-              width={40}
-              height={40}
-              className="object-contain w-full h-full"
-            />
-          </div>
-          <span className="font-semibold text-[1.4rem] max-[375px]:text-[1.1rem] max-[480px]:text-[1.2rem] max-[767px]:text-[1.2rem]">
+      <div className="shell flex min-h-header items-center justify-between gap-3">
+        <Link href="/" className="flex min-h-11 items-center gap-2.5 no-underline">
+          <Image
+            src="/images/logo.webp"
+            alt="Psikolog Asya Özcan Logo"
+            width={40}
+            height={40}
+            className="h-10 w-10 object-contain"
+          />
+          <span className="text-[1.0625rem] font-semibold text-text-dark sm:text-xl">
             Psikolog Asya Özcan
           </span>
         </Link>
 
-        <div className="flex items-center gap-4 max-[480px]:gap-3">
-          <Link
-            href="/hakkimda"
-            className="text-text-dark font-medium text-sm no-underline hover:text-accent transition-colors duration-300 max-[480px]:hidden"
-          >
-            Hakkımda
-          </Link>
-          <Link
-            href="/hizmetler"
-            className="text-text-dark font-medium text-sm no-underline hover:text-accent transition-colors duration-300"
-          >
-            Hizmetler
-          </Link>
-          <Link
-            href="/blog"
-            className="text-text-dark font-medium text-sm no-underline hover:text-accent transition-colors duration-300"
-          >
-            Blog
-          </Link>
+        {/* Wide screens: links in the bar */}
+        <div className="hidden items-center gap-1 text-[0.9375rem] md:flex">
+          {LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={current === link.href ? 'page' : undefined}
+              className={linkClass(link.href)}
+            >
+              {link.label}
+            </Link>
+          ))}
           <Link
             href="/iletisim"
-            className="inline-block bg-accent text-white font-medium text-sm no-underline py-2 px-4 rounded-[20px] hover:bg-opacity-90 transition-all duration-300 max-[480px]:px-3"
+            aria-current={current === '/iletisim' ? 'page' : undefined}
+            className="btn btn-tonal btn-sm ml-2"
           >
             Randevu Al
           </Link>
         </div>
+
+        {/* Narrow screens: the same links in a disclosure, no JavaScript needed */}
+        <details className="group md:hidden">
+          <summary
+            aria-label="Menüyü Aç/Kapat"
+            className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-control text-accent-deep hover:bg-bg-light group-open:bg-primary"
+          >
+            <MenuIcon />
+          </summary>
+          <div className="absolute inset-x-0 top-full border-b border-line bg-white shadow-float">
+            <div className="shell flex flex-col py-2">
+              {LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={current === link.href ? 'page' : undefined}
+                  className={linkClass(link.href)}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <Link
+                href="/iletisim"
+                aria-current={current === '/iletisim' ? 'page' : undefined}
+                className="btn btn-tonal btn-sm my-2"
+              >
+                Randevu Al
+              </Link>
+            </div>
+          </div>
+        </details>
       </div>
     </nav>
   );
