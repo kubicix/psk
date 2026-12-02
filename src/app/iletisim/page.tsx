@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SubPageNavbar } from '@/components/layout/SubPageNavbar';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { Footer } from '@/components/layout/Footer';
 import { ContactForm } from '@/components/ui/ContactForm';
 import { ContactInfo } from '@/components/ui/ContactInfo';
@@ -71,69 +72,59 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }}
       />
 
-      <SubPageNavbar />
+      <SubPageNavbar current="/iletisim" />
 
-      <section className="pt-[120px] pb-14 bg-gradient-to-br from-primary to-bg-light">
-        <div className="container mx-auto px-4 text-center">
-          <nav aria-label="Sayfa konumu" className="text-sm text-text-light mb-4">
-            <Link href="/" className="text-accent no-underline hover:underline">Ana Sayfa</Link>
-            <span className="mx-2">/</span>
-            <span>İletişim</span>
-          </nav>
-          <h1 className="text-[3rem] font-bold text-text-dark mb-4 max-[767px]:text-[2rem] max-[480px]:text-[1.7rem]">
-            İletişim ve Randevu
-          </h1>
-          <p className="text-text-light text-lg max-w-[680px] mx-auto max-[767px]:text-base">
-            İzmit&apos;te yüz yüze veya Türkiye&apos;nin her yerinden online görüşme için randevu
-            talebinizi iletebilirsiniz.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        crumbs={[{ label: 'Ana Sayfa', href: '/' }, { label: 'İletişim' }]}
+        title="İletişim ve Randevu"
+      >
+        <p>
+          İzmit&apos;te yüz yüze veya Türkiye&apos;nin her yerinden online görüşme için randevu
+          talebinizi iletebilirsiniz.
+        </p>
+      </PageHeader>
 
-      <section className="py-16 bg-white max-[767px]:py-10">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <ContactForm />
-            <ContactInfo />
+      <section className="bg-white pb-section pt-[clamp(1.5rem,4vw,3rem)]">
+        <div className="shell">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-8">
+            <ContactForm headingLevel="h2" />
+            <ContactInfo headingLevel="h2" />
           </div>
 
-          <div className="max-w-[820px] mx-auto mt-16">
-            <h2 className="text-[1.6rem] font-bold text-text-dark mb-6 max-[767px]:text-[1.35rem]">
+          <div className="mt-14 max-w-[44rem]">
+            <h2 className="mb-6 text-title font-semibold text-text-dark">
               Randevu Süreci Nasıl İşler?
             </h2>
-            <ol className="list-none m-0 p-0 space-y-4">
+            <ol className="m-0 list-none border-t border-line p-0">
               {STEPS.map((step, index) => (
-                <li
-                  key={step.title}
-                  className="flex items-start gap-4 bg-bg-light rounded-[16px] p-5 border border-[rgba(230,230,250,0.7)]"
-                >
+                <li key={step.title} className="flex items-start gap-4 border-b border-line py-5">
                   <span
                     aria-hidden="true"
-                    className="flex items-center justify-center w-9 h-9 rounded-full bg-accent text-white font-semibold shrink-0"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-accent-deep"
                   >
                     {index + 1}
                   </span>
                   <div>
-                    <h3 className="text-base font-semibold text-text-dark mb-1">{step.title}</h3>
-                    <p className="text-text-light leading-[1.7] m-0">{step.text}</p>
+                    <h3 className="mb-1 text-lg font-semibold text-text-dark">{step.title}</h3>
+                    <p className="m-0 text-text-light">{step.text}</p>
                   </div>
                 </li>
               ))}
             </ol>
 
-            <p className="mt-10 p-4 bg-bg-light rounded-[12px] text-text-light text-sm leading-[1.7] border border-[rgba(230,230,250,0.7)]">
-              <strong className="text-text-dark">Acil durumlar:</strong> Bu sayfa acil destek hattı
+            <p className="mt-10 rounded-control border border-line bg-bg-light p-4 text-[0.9375rem] leading-[1.7] text-text-light">
+              <strong className="text-text-dark">Acil durumlar:</strong>{' '}Bu sayfa acil destek hattı
               değildir. Kendinize veya bir başkasına zarar verme riski varsa lütfen 112 Acil Çağrı
               Merkezi&apos;ni arayın ya da en yakın acil servise başvurun.
             </p>
 
-            <p className="mt-8 text-text-light leading-[1.8]">
+            <p className="mt-8 text-text-light">
               Hangi desteğin size uygun olduğundan emin değilseniz{' '}
-              <Link href="/hizmetler" className="text-accent font-medium no-underline hover:underline">
+              <Link href="/hizmetler" className="link">
                 hizmetler sayfasını
               </Link>{' '}
               inceleyebilir veya{' '}
-              <Link href="/hakkimda" className="text-accent font-medium no-underline hover:underline">
+              <Link href="/hakkimda" className="link">
                 çalışma yaklaşımım
               </Link>{' '}
               hakkında bilgi alabilirsiniz.

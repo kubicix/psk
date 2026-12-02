@@ -3,8 +3,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight, faCheck } from '@fortawesome/free-solid-svg-icons';
+import { faCheck } from '@fortawesome/free-solid-svg-icons';
 import { SubPageNavbar } from '@/components/layout/SubPageNavbar';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { CtaPanel } from '@/components/ui/CtaPanel';
 import { Footer } from '@/components/layout/Footer';
 import { getAllPosts } from '@/lib/blog';
 import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/constants';
@@ -84,7 +86,8 @@ const WORK_AREAS = [
   },
 ];
 
-const linkClass = 'text-accent font-medium no-underline hover:underline';
+const h2Class = 'mb-4 text-heading font-semibold text-text-dark';
+const pClass = 'leading-[1.75] text-text-light';
 
 export default function AboutPage() {
   const latestPosts = getAllPosts().slice(0, 3);
@@ -96,52 +99,40 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }}
       />
 
-      <SubPageNavbar />
+      <SubPageNavbar current="/hakkimda" />
 
-      <section className="pt-[120px] pb-14 bg-gradient-to-br from-primary to-bg-light">
-        <div className="container mx-auto px-4">
-          <div className="max-w-[820px] mx-auto">
-            <nav aria-label="Sayfa konumu" className="text-sm text-text-light mb-4">
-              <Link href="/" className="text-accent no-underline hover:underline">Ana Sayfa</Link>
-              <span className="mx-2">/</span>
-              <span>Hakkımda</span>
-            </nav>
-            <div className="flex items-center gap-8 max-[767px]:flex-col max-[767px]:text-center">
-              <Image
-                src="/images/asyaozcanpp.webp"
-                alt="Psikolog Asya Özcan"
-                width={180}
-                height={180}
-                priority
-                sizes="180px"
-                className="w-[180px] h-[180px] rounded-full object-cover object-[center_20%] border-8 border-white shadow-[0_10px_30px_rgba(0,0,0,0.1)] shrink-0"
-              />
-              <div>
-                <h1 className="text-[2.6rem] font-bold text-text-dark mb-4 leading-[1.25] max-[767px]:text-[1.9rem] max-[480px]:text-[1.6rem]">
-                  Psikolog Asya Özcan Hakkında
-                </h1>
-                <p className="text-text-light text-[1.05rem] leading-[1.8] m-0">
-                  İzmit (Kocaeli) merkezli psikoloğum. Çocuk, ergen ve yetişkinlerle yüz yüze ve
-                  online görüşmeler yapıyor; gelişimsel destek ve psikolojik değerlendirme
-                  alanlarında çalışıyorum.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        narrow
+        crumbs={[{ label: 'Ana Sayfa', href: '/' }, { label: 'Hakkımda' }]}
+        title="Psikolog Asya Özcan Hakkında"
+        media={
+          <Image
+            src="/images/asyaozcanpp.webp"
+            alt="Psikolog Asya Özcan"
+            width={180}
+            height={180}
+            priority
+            sizes="(min-width: 640px) 160px, 112px"
+            className="h-28 w-28 shrink-0 rounded-panel border-4 border-white object-cover object-[center_20%] sm:h-40 sm:w-40"
+          />
+        }
+      >
+        <p>
+          İzmit (Kocaeli) merkezli psikoloğum. Çocuk, ergen ve yetişkinlerle yüz yüze ve
+          online görüşmeler yapıyor; gelişimsel destek ve psikolojik değerlendirme
+          alanlarında çalışıyorum.
+        </p>
+      </PageHeader>
 
-      <article className="py-16 bg-white max-[767px]:py-10">
-        <div className="container mx-auto px-4">
-          <div className="max-w-[820px] mx-auto">
+      <article className="bg-white py-section">
+        <div className="shell">
+          <div className="mx-auto max-w-[44rem]">
             <section className="mb-12">
-              <h2 className="text-[1.6rem] font-bold text-text-dark mb-4 max-[767px]:text-[1.35rem]">
-                Eğitim ve Sertifikalar
-              </h2>
-              <ul className="list-none m-0 p-0 space-y-3">
+              <h2 className={h2Class}>Eğitim ve Sertifikalar</h2>
+              <ul className="m-0 list-none space-y-3 p-0">
                 {CREDENTIALS.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-text-light leading-[1.7]">
-                    <FontAwesomeIcon icon={faCheck} className="h-4 w-4 text-accent mt-1 shrink-0" />
+                  <li key={item} className={`flex items-start gap-3 ${pClass}`}>
+                    <FontAwesomeIcon icon={faCheck} className="mt-1.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                     {item}
                   </li>
                 ))}
@@ -149,22 +140,16 @@ export default function AboutPage() {
             </section>
 
             <section className="mb-12">
-              <h2 className="text-[1.6rem] font-bold text-text-dark mb-6 max-[767px]:text-[1.35rem]">
-                Çalışma Alanlarım
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <h2 className={h2Class}>Çalışma Alanlarım</h2>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {WORK_AREAS.map((area) => (
-                  <div
-                    key={area.heading}
-                    className="bg-bg-light rounded-[16px] p-6 border border-[rgba(230,230,250,0.7)]"
-                  >
-                    <h3 className="text-lg font-semibold text-text-dark mb-2">{area.heading}</h3>
-                    <p className="text-text-light text-[0.95rem] leading-[1.7] mb-3">{area.text}</p>
-                    <ul className="list-none m-0 p-0 space-y-1.5">
+                  <div key={area.heading} className="rounded-panel border border-line p-5">
+                    <h3 className="mb-2 text-lg font-semibold text-text-dark">{area.heading}</h3>
+                    <p className="m-0 text-[0.9375rem] leading-[1.7] text-text-light">{area.text}</p>
+                    <ul className="m-0 mt-1 list-none p-0">
                       {area.links.map((link) => (
                         <li key={link.href}>
-                          <Link href={link.href} className={`inline-flex items-center gap-2 text-sm ${linkClass}`}>
-                            <FontAwesomeIcon icon={faArrowRight} className="h-3 w-3" />
+                          <Link href={link.href} className="link inline-flex min-h-11 items-center text-[0.9375rem]">
                             {link.label}
                           </Link>
                         </li>
@@ -176,22 +161,20 @@ export default function AboutPage() {
             </section>
 
             <section className="mb-12">
-              <h2 className="text-[1.6rem] font-bold text-text-dark mb-4 max-[767px]:text-[1.35rem]">
-                Çalışma Yaklaşımım
-              </h2>
-              <p className="text-text-light leading-[1.8] mb-4">
+              <h2 className={h2Class}>Çalışma Yaklaşımım</h2>
+              <p className={`mb-4 ${pClass}`}>
                 Her danışanın hikâyesi farklıdır. Bu nedenle hazır bir program yerine, ilk
                 görüşmede başvuru nedenini ve hedefleri birlikte netleştirip kişiye özel bir yol
                 haritası oluşturuyorum. Gerekli görüldüğünde MMPI ve objektif çocuk testleri gibi
                 değerlendirme araçlarıyla süreci daha sağlam bir zemine oturtuyorum.
               </p>
-              <p className="text-text-light leading-[1.8] mb-4">
+              <p className={`mb-4 ${pClass}`}>
                 Çocuklarla çalışırken aileyi sürecin aktif ortağı olarak görüyorum: düzenli ebeveyn
                 görüşmeleri yapıyor, evde uygulanabilecek somut öneriler paylaşıyorum. İhtiyaç
                 hâlinde çocuk psikiyatristi, konuşma terapisti, ergoterapist ve öğretmenlerle iş
                 birliği içinde ilerliyorum.
               </p>
-              <p className="text-text-light leading-[1.8] m-0">
+              <p className={`m-0 ${pClass}`}>
                 Tanı koymak ve ilaç düzenlemek hekimlerin yetki alanındadır. Böyle bir ihtiyaç
                 gördüğümde danışanlarımı bir psikiyatri hekimine yönlendiriyor ve süreci iş birliği
                 içinde sürdürüyorum.
@@ -199,27 +182,23 @@ export default function AboutPage() {
             </section>
 
             <section className="mb-12">
-              <h2 className="text-[1.6rem] font-bold text-text-dark mb-4 max-[767px]:text-[1.35rem]">
-                Görüşme Biçimi ve Çalışma Saatleri
-              </h2>
-              <p className="text-text-light leading-[1.8] mb-4">
+              <h2 className={h2Class}>Görüşme Biçimi ve Çalışma Saatleri</h2>
+              <p className={`mb-4 ${pClass}`}>
                 Görüşmeler güvenli video bağlantısıyla{' '}
-                <Link href="/hizmetler/online-terapi" className={linkClass}>online</Link> olarak,
+                <Link href="/hizmetler/online-terapi" className="link">online</Link>{' '}olarak,
                 talep hâlinde İzmit&apos;te yüz yüze yapılır. Kocaeli dışında ve yurt dışında yaşayan danışanlarla online çalışıyorum;
                 görüşmeler Türkçe, İngilizce veya Almanca yürütülebilir.
               </p>
-              <p className="text-text-light leading-[1.8] m-0">
+              <p className={`m-0 ${pClass}`}>
                 Çalışma saatleri Pazartesi – Cumartesi, 09:00 – 18:00 arasıdır. Randevu talebi için{' '}
-                <Link href="/iletisim" className={linkClass}>iletişim sayfasını</Link>{' '}
+                <Link href="/iletisim" className="link">iletişim sayfasını</Link>{' '}
                 kullanabilirsiniz.
               </p>
             </section>
 
             <section className="mb-12">
-              <h2 className="text-[1.6rem] font-bold text-text-dark mb-4 max-[767px]:text-[1.35rem]">
-                Etik ve Gizlilik
-              </h2>
-              <p className="text-text-light leading-[1.8] m-0">
+              <h2 className={h2Class}>Etik ve Gizlilik</h2>
+              <p className={`m-0 ${pClass}`}>
                 Tüm görüşmeler, psikologların bağlı olduğu etik ilkeler çerçevesinde gizlilik
                 esasıyla yürütülür. Bilgileriniz onayınız olmadan üçüncü kişilerle paylaşılmaz;
                 yalnızca yasal zorunluluk gerektiren istisnai durumlar bunun dışındadır. Online
@@ -227,28 +206,21 @@ export default function AboutPage() {
               </p>
             </section>
 
-            <div className="p-8 bg-gradient-to-br from-primary to-bg-light rounded-[20px] text-center border border-[rgba(230,230,250,0.5)] max-[575px]:p-5 mb-12">
-              <h2 className="text-xl font-bold text-text-dark mb-3">Tanışma Görüşmesi Planlayalım</h2>
-              <p className="text-text-light text-sm mb-5 max-w-[440px] mx-auto">
-                İlk görüşme tanışma ve değerlendirme seansıdır. Sorularınız için iletişime
-                geçmekten çekinmeyin.
-              </p>
-              <Link
-                href="/iletisim"
-                className="inline-block bg-accent hover:bg-opacity-95 text-white font-semibold py-3.5 px-[35px] rounded-[30px] transition-all duration-300 shadow-[0_4px_15px_rgba(147,112,219,0.3)] hover:-translate-y-[3px] hover:shadow-[0_8px_25px_rgba(147,112,219,0.5)] no-underline text-sm"
-              >
-                İletişime Geç
-              </Link>
-            </div>
+            <CtaPanel title="Tanışma Görüşmesi Planlayalım" className="mb-12">
+              İlk görüşme tanışma ve değerlendirme seansıdır. Sorularınız için iletişime
+              geçmekten çekinmeyin.
+            </CtaPanel>
 
             {latestPosts.length > 0 && (
               <section>
-                <h2 className="text-[1.35rem] font-bold text-text-dark mb-5">Son Blog Yazılarım</h2>
-                <ul className="list-none m-0 p-0 space-y-3">
+                <h2 className={h2Class}>Son Blog Yazılarım</h2>
+                <ul className="m-0 list-none border-t border-line p-0">
                   {latestPosts.map((post) => (
-                    <li key={post.slug}>
-                      <Link href={`/blog/${post.slug}`} className={`inline-flex items-center gap-2 ${linkClass}`}>
-                        <FontAwesomeIcon icon={faArrowRight} className="h-3 w-3" />
+                    <li key={post.slug} className="border-b border-line">
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="flex min-h-12 items-center py-2.5 font-semibold text-accent-deep no-underline underline-offset-4 hover:text-accent-deeper hover:underline"
+                      >
                         {post.title}
                       </Link>
                     </li>
