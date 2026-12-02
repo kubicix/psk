@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { SectionTitle } from '@/components/ui/SectionTitle';
-import { FadeIn } from '@/components/ui/FadeIn';
 
 export const HOME_FAQS = [
   {
@@ -38,39 +37,37 @@ export const HOME_FAQS = [
 
 export function FAQSection() {
   return (
-    <section id="faq" className="py-20 bg-bg-light max-[375px]:py-[50px] max-[767px]:py-[60px]">
-      <div className="container mx-auto px-4">
-        <FadeIn>
+    <section id="faq" className="bg-bg-light py-section">
+      <div className="shell grid gap-x-16 gap-y-8 lg:grid-cols-12">
+        <div className="lg:col-span-4">
           <SectionTitle
             title="Sıkça Sorulan Sorular"
             subtitle="Terapi süreci hakkında merak edilenler"
           />
-        </FadeIn>
+        </div>
 
-        <div className="max-w-[780px] mx-auto space-y-4">
-          {HOME_FAQS.map((faq, index) => (
-            <FadeIn key={faq.question} delay={index * 75}>
-              <details className="group bg-white rounded-[16px] border border-[rgba(230,230,250,0.7)] shadow-[0_3px_15px_rgba(0,0,0,0.05)] overflow-hidden transition-all">
-                <summary className="cursor-pointer list-none p-5 font-semibold text-text-dark flex items-center justify-between gap-4 select-none focus-visible:outline-2 focus-visible:outline-[#5B3E9E]">
+        <div className="lg:col-span-8">
+          <div className="border-t border-line">
+            {HOME_FAQS.map((faq) => (
+              <details key={faq.question} className="group border-b border-line">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-text-dark select-none hover:text-accent-deep">
                   <span>{faq.question}</span>
-                  <span aria-hidden="true" className="text-[#5B3E9E] font-bold transition-transform duration-300 group-open:rotate-45 text-xl leading-none shrink-0">+</span>
+                  <span aria-hidden="true" className="shrink-0 text-xl leading-none font-bold text-accent-deep transition-transform duration-200 group-open:rotate-45">+</span>
                 </summary>
-                <div className="px-5 pb-5 pt-1 text-gray-700 leading-[1.8] border-t border-[rgba(230,230,250,0.4)]">
+                <div className="max-w-[42rem] pb-5 leading-[1.75] text-text-light">
                   {faq.answer}
                 </div>
               </details>
-            </FadeIn>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        <div className="text-center mt-10">
-          <p className="text-gray-700 text-sm">
+          <p className="mt-8 text-[0.9375rem] text-text-light">
             Başka sorularınız mı var?{' '}
-            <Link href="#contact" className="text-[#5B3E9E] hover:text-[#4A2E8E] font-semibold underline underline-offset-4">
+            <Link href="#contact" className="link">
               İletişime geçin
             </Link>{' '}
             veya{' '}
-            <Link href="/hizmetler" className="text-[#5B3E9E] hover:text-[#4A2E8E] font-semibold underline underline-offset-4">
+            <Link href="/hizmetler" className="link">
               hizmet sayfalarını inceleyin
             </Link>
             .

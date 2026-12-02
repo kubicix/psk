@@ -1,11 +1,15 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSpinner } from '@fortawesome/free-solid-svg-icons';
 import { sendContactForm } from '@/lib/emailjs';
 
-export function ContactForm() {
+interface ContactFormProps {
+  /** Heading level of the form title, so each page keeps an unbroken heading order. */
+  headingLevel?: 'h2' | 'h3';
+}
+
+export function ContactForm({ headingLevel = 'h3' }: ContactFormProps) {
+  const Heading = headingLevel;
   const formRef = useRef<HTMLFormElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -41,10 +45,10 @@ export function ContactForm() {
   };
 
   return (
-    <div className="bg-white rounded-[20px] p-[45px] max-[375px]:p-[25px] max-[480px]:p-[25px] shadow-[0_10px_40px_rgba(0,0,0,0.1)] transition-all duration-300 hover:shadow-[0_15px_50px_rgba(147,112,219,0.15)]">
-      <h3 className="text-text-dark font-semibold text-xl mb-6 max-[767px]:text-[1.3rem]">
+    <div className="rounded-panel border border-line bg-white p-5 sm:p-8">
+      <Heading className="mb-5 text-heading font-semibold text-text-dark">
         Mesaj Gönderin
-      </h3>
+      </Heading>
       <form ref={formRef} onSubmit={handleSubmit} id="contact-form">
         {/* Honeypot field - hidden from users, catches spam bots */}
         <div className="sr-only" aria-hidden="true">
@@ -52,12 +56,12 @@ export function ContactForm() {
           <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
         </div>
         <div className="mb-4">
-          <label htmlFor="user_name" className="block text-text-dark font-semibold text-[0.95rem] mb-2 max-[575px]:mb-[5px]">
+          <label htmlFor="user_name" className="mb-1.5 block text-[0.9375rem] font-semibold text-text-dark">
             Adınız Soyadınız
           </label>
           <input
             type="text"
-            className="w-full border-2 border-[rgba(230,230,250,0.5)] rounded-[12px] p-[14px_18px] text-base bg-bg-light focus:outline-none focus:border-accent focus:shadow-[0_0_0_4px_rgba(147,112,219,0.1)] focus:bg-white focus:-translate-y-[2px] hover:border-[rgba(147,112,219,0.3)] transition-all duration-300 max-[575px]:text-base max-[575px]:p-[10px_12px]"
+            className="field"
             id="user_name"
             name="user_name"
             autoComplete="name"
@@ -66,12 +70,12 @@ export function ContactForm() {
           />
         </div>
         <div className="mb-4">
-          <label htmlFor="user_email" className="block text-text-dark font-semibold text-[0.95rem] mb-2 max-[575px]:mb-[5px]">
+          <label htmlFor="user_email" className="mb-1.5 block text-[0.9375rem] font-semibold text-text-dark">
             E-posta Adresiniz
           </label>
           <input
             type="email"
-            className="w-full border-2 border-[rgba(230,230,250,0.5)] rounded-[12px] p-[14px_18px] text-base bg-bg-light focus:outline-none focus:border-accent focus:shadow-[0_0_0_4px_rgba(147,112,219,0.1)] focus:bg-white focus:-translate-y-[2px] hover:border-[rgba(147,112,219,0.3)] transition-all duration-300 max-[575px]:text-base max-[575px]:p-[10px_12px]"
+            className="field"
             id="user_email"
             name="user_email"
             autoComplete="email"
@@ -80,12 +84,12 @@ export function ContactForm() {
           />
         </div>
         <div className="mb-4">
-          <label htmlFor="user_phone" className="block text-text-dark font-semibold text-[0.95rem] mb-2 max-[575px]:mb-[5px]">
+          <label htmlFor="user_phone" className="mb-1.5 block text-[0.9375rem] font-semibold text-text-dark">
             Telefon Numaranız
           </label>
           <input
             type="tel"
-            className="w-full border-2 border-[rgba(230,230,250,0.5)] rounded-[12px] p-[14px_18px] text-base bg-bg-light focus:outline-none focus:border-accent focus:shadow-[0_0_0_4px_rgba(147,112,219,0.1)] focus:bg-white focus:-translate-y-[2px] hover:border-[rgba(147,112,219,0.3)] transition-all duration-300 max-[575px]:text-base max-[575px]:p-[10px_12px]"
+            className="field"
             id="user_phone"
             name="user_phone"
             placeholder="0555 000 00 00"
@@ -93,16 +97,16 @@ export function ContactForm() {
             autoComplete="tel"
             enterKeyHint="next"
           />
-          <div className="text-xs text-gray-600 font-medium mt-2">
+          <div className="mt-1.5 text-sm text-text-light">
             İsteğe bağlı - Sizi arayabilmemiz için
           </div>
         </div>
         <div className="mb-4">
-          <label htmlFor="message" className="block text-text-dark font-semibold text-[0.95rem] mb-2 max-[575px]:mb-[5px]">
+          <label htmlFor="message" className="mb-1.5 block text-[0.9375rem] font-semibold text-text-dark">
             Mesajınız
           </label>
           <textarea
-            className="w-full border-2 border-[rgba(230,230,250,0.5)] rounded-[12px] p-[14px_18px] text-base bg-bg-light focus:outline-none focus:border-accent focus:shadow-[0_0_0_4px_rgba(147,112,219,0.1)] focus:bg-white focus:-translate-y-[2px] hover:border-[rgba(147,112,219,0.3)] transition-all duration-300 max-[575px]:text-base max-[575px]:p-[10px_12px]"
+            className="field"
             id="message"
             name="message"
             rows={5}
@@ -114,11 +118,14 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="relative overflow-hidden w-full lg:w-auto min-h-[44px] mt-2.5 bg-accent hover:bg-[#7B52C7] text-white font-semibold py-3.5 px-[35px] rounded-[30px] transition-all duration-300 shadow-[0_4px_15px_rgba(147,112,219,0.3)] hover:-translate-y-[3px] hover:shadow-[0_8px_25px_rgba(147,112,219,0.5)] active:translate-y-[-1px] disabled:opacity-75 disabled:cursor-not-allowed max-[375px]:text-[0.95rem] max-[375px]:py-2.5 max-[375px]:px-[25px] max-[575px]:w-full"
+          className="btn btn-primary mt-2 w-full sm:w-auto"
         >
           {isSubmitting ? (
             <span className="flex items-center justify-center gap-2">
-              <FontAwesomeIcon icon={faSpinner} className="animate-spin h-5 w-5" aria-hidden="true" />
+              <span
+                aria-hidden="true"
+                className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white"
+              />
               Gönderiliyor...
             </span>
           ) : (
@@ -128,12 +135,12 @@ export function ContactForm() {
 
         <div role="status" aria-live="polite">
           {status === 'success' && (
-            <p className="mt-4 p-3.5 rounded-[12px] bg-[rgba(22,163,74,0.08)] text-[#15803d] text-sm font-medium m-0">
+            <p className="m-0 mt-4 rounded-control bg-success/8 p-3.5 text-[0.9375rem] font-medium text-success">
               Mesajınız başarıyla gönderildi! En kısa sürede size geri dönüş yapacağım.
             </p>
           )}
           {status === 'error' && (
-            <p className="mt-4 p-3.5 rounded-[12px] bg-[rgba(220,38,38,0.08)] text-[#b91c1c] text-sm font-medium m-0">
+            <p className="m-0 mt-4 rounded-control bg-danger/8 p-3.5 text-[0.9375rem] font-medium text-danger">
               Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin veya doğrudan{' '}
               <a href="mailto:psikologasyaozcan@gmail.com" className="underline text-inherit">
                 psikologasyaozcan@gmail.com

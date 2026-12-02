@@ -1,5 +1,4 @@
 import React from 'react';
-import { ScrollProgress } from '@/components/layout/ScrollProgress';
 import { Navbar } from '@/components/layout/Navbar';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { AboutSection } from '@/components/sections/AboutSection';
@@ -27,7 +26,6 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <ScrollProgress />
       <Navbar />
       <main>
         <HeroSection />

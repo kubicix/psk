@@ -3,32 +3,37 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLocationArrow } from '@fortawesome/free-solid-svg-icons';
 import { CONTACT_ITEMS } from '@/lib/constants';
 
-export function ContactInfo() {
+interface ContactInfoProps {
+  /** Heading level of the panel title; item titles sit one level below it. */
+  headingLevel?: 'h2' | 'h3';
+}
+
+export function ContactInfo({ headingLevel = 'h3' }: ContactInfoProps) {
+  const Heading = headingLevel;
+  const ItemHeading = headingLevel === 'h2' ? 'h3' : 'h4';
+
   return (
-    <div className="relative bg-gradient-to-br from-primary to-secondary rounded-[20px] p-[45px] max-[375px]:p-[25px] max-[480px]:p-[25px] overflow-hidden before:content-[''] before:absolute before:-top-1/2 before:-right-1/2 before:w-[200%] before:h-[200%] before:[background:radial-gradient(circle,rgba(255,255,255,0.1)_0%,transparent_70%)] before:pointer-events-none">
-      <h3 className="text-text-dark font-semibold text-xl mb-6 max-[767px]:text-[1.3rem] relative z-10">
+    <div className="rounded-panel bg-primary p-5 sm:p-8">
+      <Heading className="mb-2 text-heading font-semibold text-text-dark">
         İletişim Bilgileri
-      </h3>
-      <div className="relative z-10">
+      </Heading>
+      <div className="divide-y divide-accent/25">
         {CONTACT_ITEMS.map((item, index) => (
-          <div
-            key={index}
-            className="flex items-center mb-[30px] p-[15px] max-[375px]:mb-[20px] rounded-[12px] transition-all duration-300 hover:bg-[rgba(255,255,255,0.3)] hover:translate-x-[5px] group"
-          >
-            <div className="text-[1.5rem] max-[375px]:text-[1.2rem] text-accent mr-5 w-10 h-10 flex items-center justify-center bg-[rgba(255,255,255,0.5)] rounded-[10px] transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[rgba(255,255,255,0.8)]">
-              <FontAwesomeIcon icon={item.icon} className="h-5 w-5" />
+          <div key={index} className="flex items-start gap-4 py-4 last:pb-0">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-white text-accent-deep">
+              <FontAwesomeIcon icon={item.icon} className="h-5 w-5" aria-hidden="true" />
             </div>
-            <div>
-              <h4 className="text-text-dark font-semibold mb-[5px] text-[1rem]">
+            <div className="min-w-0">
+              <ItemHeading className="text-base font-semibold text-text-dark">
                 {item.title}
-              </h4>
-              <div className="text-text-light text-sm leading-[1.6]">
+              </ItemHeading>
+              <div className="text-[0.9375rem] leading-[1.6] text-text-light">
                 {item.href ? (
                   <a
                     href={item.href}
                     target={item.title === 'Instagram' ? '_blank' : undefined}
                     rel={item.title === 'Instagram' ? 'noopener noreferrer' : undefined}
-                    className="hover:text-accent hover:underline transition-colors duration-300"
+                    className="link inline-flex min-h-11 items-center break-all"
                   >
                     {item.content}
                   </a>
@@ -42,9 +47,9 @@ export function ContactInfo() {
                       href="https://www.google.com/maps?q=40.7622984,29.9328223"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center text-accent text-[0.9rem] font-semibold py-1.5 px-3 bg-[rgba(147,112,219,0.1)] rounded-lg hover:bg-accent hover:text-white transition-all duration-300"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-control bg-white px-3 text-[0.9375rem] font-semibold text-accent-deep no-underline transition-colors duration-150 hover:text-accent-deeper hover:underline"
                     >
-                      <FontAwesomeIcon icon={faLocationArrow} className="mr-2 h-3.5 w-3.5" />
+                      <FontAwesomeIcon icon={faLocationArrow} className="h-3.5 w-3.5" aria-hidden="true" />
                       Haritada Göster
                     </a>
                   </div>
