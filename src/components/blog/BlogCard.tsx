@@ -42,8 +42,8 @@ export function BlogCard({ post }: BlogCardProps) {
         {post.description}
       </p>
 
-      <div className="mt-auto flex items-center justify-between gap-4 pt-3 text-sm text-text-light">
-        <div className="flex items-center gap-3">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 pt-3 text-sm text-text-light">
+        <div className="flex items-center gap-3 whitespace-nowrap">
           <time dateTime={post.date}>{formatDate(post.date)}</time>
           <span className="border-l border-line pl-3">{post.readingTime}</span>
         </div>
@@ -51,7 +51,7 @@ export function BlogCard({ post }: BlogCardProps) {
         <Link
           href={`/blog/${post.slug}`}
           aria-label={`"${post.title}" yazısını oku`}
-          className="link relative z-10 inline-flex min-h-11 items-center"
+          className="link relative z-10 ml-auto inline-flex min-h-11 min-w-11 items-center justify-end"
         >
           Oku
         </Link>

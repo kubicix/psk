@@ -78,7 +78,7 @@ export default function ServicesIndexPage() {
                 <h2 className="text-xl font-semibold text-text-dark">
                   <Link
                     href={`/hizmetler/${service.slug}`}
-                    className="flex min-h-11 items-center text-inherit no-underline hover:text-accent-deep hover:underline sm:min-h-0"
+                    className="flex min-h-11 items-center text-inherit no-underline hover:text-accent-deep hover:underline sm:items-start"
                   >
                     {service.title}
                   </Link>

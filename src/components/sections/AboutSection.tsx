@@ -50,7 +50,7 @@ export function AboutSection() {
             hedefliyorum.
           </p>
           <p className="m-0">
-            <Link href="/hakkimda" className="link">
+            <Link href="/hakkimda" className="link inline-flex min-h-11 items-center">
               Eğitimim ve çalışma yaklaşımım hakkında daha fazla bilgi
             </Link>
           </p>

@@ -14,7 +14,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
       <h3 className="text-lg font-semibold text-text-dark">
         <Link
           href={service.href}
-          className="flex min-h-11 items-center gap-3 text-inherit no-underline hover:text-accent-deep hover:underline sm:min-h-0 sm:items-start"
+          className="flex min-h-11 items-center gap-3 text-inherit no-underline hover:text-accent-deep hover:underline sm:items-start"
         >
           <FontAwesomeIcon
             icon={service.icon}

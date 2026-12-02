@@ -5,7 +5,7 @@ import { SOCIAL_LINKS } from '@/lib/constants';
 import { SERVICE_PAGES } from '@/lib/services';
 
 const footerLink =
-  'flex min-h-11 items-center text-[0.9375rem] text-white/85 underline-offset-4 hover:text-white hover:underline lg:min-h-8';
+  'flex min-h-11 items-center py-1.5 text-[0.9375rem] leading-snug text-white/85 underline-offset-4 hover:text-white hover:underline lg:min-h-8';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
