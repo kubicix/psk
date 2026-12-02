@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/next';
 import { config } from '@fortawesome/fontawesome-svg-core';
@@ -10,12 +10,27 @@ import { SITE_URL, GBP_URL } from '@/lib/constants';
 // Prevent FontAwesome from dynamically adding CSS on the client (causes hydration shifts)
 config.autoAddCss = false;
 
-// No explicit weights: loads Inter as a single variable font file (covers 100-900)
-// instead of five separate weight files — fewer font requests, faster text render.
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
+// Inter as a variable font (100-900), self-hosted from two files. Google's split
+// needed an 85 KB latin-ext file for five Turkish glyphs; inter-tr.woff2 is a 3 KB
+// subset of that file holding only Ğ ğ İ Ş ş (ı and the rest are in the latin file).
+// The stack is assembled in globals.css as --font-sans.
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  weight: '100 900',
+  style: 'normal',
+  variable: '--font-inter',
   display: 'swap',
+});
+
+const interTr = localFont({
+  src: './fonts/inter-tr.woff2',
+  weight: '100 900',
+  style: 'normal',
+  variable: '--font-inter-tr',
+  display: 'swap',
+  // No metric-adjusted fallback here: it would sit ahead of the latin file in the stack.
+  adjustFontFallback: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+011E-011F, U+0130, U+015E-015F' }],
 });
 
 const OG_IMAGE = `${SITE_URL}/images/og-default.jpg`;
@@ -195,7 +210,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
         />
       </head>
-      <body className={`${inter.variable} font-sans antialiased text-text-dark bg-white m-0 p-0`}>
+      <body className={`${inter.variable} ${interTr.variable} font-sans antialiased text-text-dark bg-white m-0 p-0`}>
         {children}
         {isVercel && <SpeedInsights />}
         {isVercel && <Analytics />}

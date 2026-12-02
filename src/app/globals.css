@@ -59,6 +59,8 @@
   }
 
   body {
+    /* Turkish-glyph subset first, then the latin file and its metric-matched fallback */
+    --font-sans: var(--font-inter-tr), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
     line-height: 1.65;
   }
 
