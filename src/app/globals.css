@@ -2,78 +2,226 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
+  /* Brand */
   --color-primary: #E6E6FA;
   --color-secondary: #B6D7FF;
   --color-accent: #9370DB;
+  /* Darker steps of the brand violet. The brand tone is 3.76:1 on white, so text links
+     and small labels use these instead (7.99:1 and 10.3:1). */
+  --color-accent-deep: #5B3E9E;
+  --color-accent-deeper: #4A2E8E;
+
+  /* Text and surfaces */
   --color-text-dark: #2C3E50;
-  --color-text-light: #6C757D;
+  --color-text-light: #56607A; /* 5.1:1 on primary, 6.0:1 on bg-light, 6.3:1 on white */
   --color-bg-light: #F8F9FF;
-  
-  --animate-pulse-instagram: pulse-instagram 2s infinite;
+  --color-line: #DCDCEF; /* hairlines and panel borders */
+  --color-line-strong: #8A87A3; /* form field borders, 3.3:1 on white */
+
+  /* Filled buttons. Flip these two lines to change every primary button at once. */
+  --color-cta: var(--color-accent);
+  --color-cta-hover: #7B52C7;
+
+  --color-success: #15803D;
+  --color-danger: #B91C1C;
+
+  /* Two corner levels and one shadow level for the whole site */
+  --radius-control: 0.625rem; /* buttons, inputs, small tiles */
+  --radius-panel: 1rem; /* panels, images */
+  --shadow-float: 0 8px 24px rgb(44 62 80 / 0.14); /* only for things that float over content */
+
+  /* Fluid type scale: one value per role instead of per-breakpoint overrides */
+  --text-display: clamp(1.875rem, 1.3rem + 2.7vw, 3.25rem);
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.022em;
+  --text-page: clamp(1.75rem, 1.4rem + 1.7vw, 2.625rem);
+  --text-page--line-height: 1.18;
+  --text-page--letter-spacing: -0.02em;
+  --text-title: clamp(1.625rem, 1.4rem + 1.1vw, 2.125rem);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.018em;
+  --text-heading: clamp(1.3125rem, 1.22rem + 0.45vw, 1.5rem);
+  --text-heading--line-height: 1.3;
+  --text-heading--letter-spacing: -0.012em;
+  --text-lead: clamp(1.0625rem, 1.02rem + 0.2vw, 1.125rem);
+  --text-lead--line-height: 1.65;
+
+  /* Vertical rhythm between page sections, and the fixed header height */
+  --spacing-section: clamp(3.5rem, 2.4rem + 5vw, 6rem);
+  --spacing-header: 4rem;
 }
 
-@keyframes pulse-instagram {
-  0%, 100% {
-    box-shadow: 0 4px 20px rgba(188, 24, 136, 0.4);
-  }
-  50% {
-    box-shadow: 0 4px 30px rgba(188, 24, 136, 0.7);
-  }
-}
-
-/* Base custom styles matching modern web guidance */
-:root {
-  color-scheme: light;
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-}
-
-@media (max-width: 767px) {
+@layer base {
   :root {
-    scroll-padding-top: 90px;
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-deep);
+    outline-offset: 2px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-body {
-  line-height: 1.6;
+@layer components {
+  /* Page container: one max width and one fluid gutter everywhere */
+  .shell {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.125rem, 4vw, 2.5rem);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.5rem;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-control);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+  }
+
+  /* White on the brand violet is 3.76:1. That passes WCAG AA only as large text
+     (>= 18.66px bold), so the label size and weight here are part of the contrast. */
+  .btn-primary {
+    background-color: var(--color-cta);
+    color: #fff;
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-cta-hover);
+  }
+
+  .btn-secondary {
+    border-color: var(--color-accent-deep);
+    color: var(--color-accent-deep);
+  }
+
+  .btn-secondary:hover {
+    background-color: #fff;
+    color: var(--color-accent-deeper);
+  }
+
+  .btn-tonal {
+    background-color: var(--color-primary);
+    color: var(--color-accent-deep);
+  }
+
+  .btn-tonal:hover {
+    background-color: color-mix(in srgb, var(--color-primary), var(--color-accent) 14%);
+    color: var(--color-accent-deeper);
+  }
+
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .link {
+    color: var(--color-accent-deep);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .link:hover {
+    color: var(--color-accent-deeper);
+    text-decoration-thickness: 2px;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background-color: #fff;
+    color: var(--color-text-dark);
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: border-color 0.15s ease;
+  }
+
+  .field:hover {
+    border-color: var(--color-accent-deep);
+  }
+
+  .field:focus-visible {
+    border-color: var(--color-accent-deep);
+    outline-offset: 1px;
+  }
+
+  /* Floating Instagram button. The gradient is Instagram's own mark, kept so the
+     button is recognised at a glance. */
+  .ig-float {
+    background-image: linear-gradient(45deg, #f09433, #e6683c 45%, #bc1888);
+  }
 }
 
-/* Modern Typography: Balance headings and pretty paragraphs */
-h1, h2, h3, h4, h5, h6 {
-  text-wrap: balance;
+/* The floating Instagram button fades out while the contact section is on screen, so it
+   never sits on top of the form. Scroll-driven and CSS-only; browsers without support
+   simply keep the button visible. */
+@keyframes ig-away {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
-p {
-  text-wrap: pretty;
-}
+@supports (animation-timeline: view()) {
+  body {
+    timeline-scope: --contact;
+  }
 
-/* Modern Rendering Optimization for below-the-fold sections */
-section:not(#home) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 600px;
-}
+  #contact {
+    view-timeline-name: --contact;
+  }
 
-/* Accessible focus outlines for keyboard navigation */
-:focus-visible {
-  outline: 2px solid #5B3E9E;
-  outline-offset: 2px;
-}
-
-/* Nav Link Underline Hover Effect */
-.nav-link::before {
-  content: '';
-  position: absolute;
-  bottom: 5px;
-  left: 50%;
-  transform: translateX(-50%) scaleX(0);
-  width: 60%;
-  height: 2px;
-  background-color: var(--color-accent);
-  transition: transform 0.3s ease;
-}
-
-.nav-link:hover::before {
-  transform: translateX(-50%) scaleX(1);
+  .ig-float {
+    animation: ig-away linear both;
+    animation-timeline: --contact;
+    animation-range: entry 0% entry 35%;
+  }
 }
 
 /* High DPI Font Smoothing */
