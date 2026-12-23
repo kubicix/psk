@@ -18,22 +18,23 @@ Konu seçim kuralları:
   ilacın hekimin alanı olduğunu belirtir. Ayrıntı: `docs/blog_documentation.md` → "Mevzuata
   Uygun Dil".
 
-Sıralama mantığı: panik atak ve ekran süresi yazıları en çok okunanlar. İlk sıralarda onları
-besleyen yan yazılar ile randevuya en yakın aramalar ("hangi uzmana gitmeliyim") dönüşümlü gider.
+Sıralama mantığı: önce yerel ve randevuya en yakın aramalar ("izmit pedagog", "çocuk psikoloğuna
+ne zaman gidilir", "psikolog mu psikiyatrist mi"), sonra geniş bilgi aramaları. Genel bir konuda büyük
+hastane siteleriyle yarışmak yerine, yakındaki kişinin karar anındaki sorusu cevaplanır.
 Listedeki her konunun kapak sahnesi `scripts/blog-cover/scenes.mjs` içinde hazırdır.
 
 ## Sıradaki Konular
 
-- [ ] `panik-atak-geciren-birine-nasil-yardim-edilir` — Panik atak geçiren birine nasıl yardım edilir, ne söylenir? Hedef sorgu: "panik atak geçiren birine ne yapılmalı". Hizmet: bireysel-terapi. Not: mevcut panik yazısı atağı yaşayana sesleniyor, bu yazı yanındakine; 112 uyarısı en üstte olsun.
-- [ ] `psikolog-mu-psikiyatrist-mi` — Psikolog mu psikiyatrist mi: kime gitmeliyim? Hedef sorgu: "psikolog mu psikiyatriste mi gitmeliyim". Hizmet: bireysel-terapi.
-- [ ] `cocuga-kac-yasinda-telefon-alinmali` — Çocuğa kaç yaşında telefon alınmalı? Hedef sorgu: "çocuğa kaç yaşında telefon alınmalı". Hizmet: cocuk-ergen-psikolojisi. Not: AAP'nin 2026 önerileri kesin bir yaş vermiyor; yaş yerine hazır oluş ölçütleri anlatılır.
 - [ ] `pedagog-mu-cocuk-psikologu-mu` — Pedagog mu, çocuk psikoloğu mu? Farkları ve hangisine ne zaman gidilir. Hedef sorgu: "izmit pedagog", "pedagog mu psikolog mu". Hizmet: cocuk-ergen-psikolojisi. Not: "pedagog hizmeti" sunulduğu söylenmez.
-- [ ] `okula-gitmek-istemeyen-cocuk` — Okul reddi: nedenleri ve ebeveynler için adımlar. Hedef sorgu: "çocuk okula gitmek istemiyorsa ne yapılmalı". Hizmet: cocuk-ergen-psikolojisi. Not: yarıyıl tatili dönüşünden önce yayınlanırsa daha değerli.
-- [ ] `gece-gelen-panik-atak` — Gece gelen panik atak: uykudan panikle uyanmak. Hedef sorgu: "gece panik atak neden olur". Hizmet: bireysel-terapi.
 - [ ] `cocugumu-psikologa-ne-zaman-goturmeliyim` — Yaşa göre dikkat edilecek işaretler. Hedef sorgu: "çocuk psikoloğuna ne zaman gidilir". Hizmet: cocuk-ergen-psikolojisi.
-- [ ] `bosanma-cocuga-nasil-anlatilir` — Boşanma çocuğa nasıl anlatılır? Yaşa göre örnek cümleler. Hedef sorgu: "boşanma çocuğa nasıl anlatılır" (3, 4, 5, 9 ve 12 yaş ayrı ayrı aranıyor). Hizmet: cocuk-ergen-psikolojisi.
-- [ ] `saglik-kaygisi` — Sağlık kaygısı (hastalık hastalığı): döngü nasıl kırılır? Hedef sorgu: "sağlık kaygısı nasıl geçer". Hizmet: bireysel-terapi.
+- [ ] `psikolog-mu-psikiyatrist-mi` — Psikolog mu psikiyatrist mi: kime gitmeliyim? Hedef sorgu: "psikolog mu psikiyatriste mi gitmeliyim". Hizmet: bireysel-terapi.
+- [ ] `okula-gitmek-istemeyen-cocuk` — Okul reddi: nedenleri ve ebeveynler için adımlar. Hedef sorgu: "çocuk okula gitmek istemiyorsa ne yapılmalı". Hizmet: cocuk-ergen-psikolojisi. Not: yarıyıl tatili dönüşünden önce yayınlanırsa daha değerli.
 - [ ] `cocuk-psikologu-seansi-nasil-gecer` — Çocuk psikoloğunda seans nasıl geçer? Oyun temelli çalışma ve ebeveyn görüşmeleri. Hedef sorgu: "çocuk psikoloğu seansı nasıl olur". Hizmet: cocuk-ergen-psikolojisi. Not: "oyun terapisti" sertifikası iddia edilmez.
+- [ ] `panik-atak-geciren-birine-nasil-yardim-edilir` — Panik atak geçiren birine nasıl yardım edilir, ne söylenir? Hedef sorgu: "panik atak geçiren birine ne yapılmalı". Hizmet: bireysel-terapi. Not: mevcut panik yazısı atağı yaşayana sesleniyor, bu yazı yanındakine; 112 uyarısı en üstte olsun.
+- [ ] `cocuga-kac-yasinda-telefon-alinmali` — Çocuğa kaç yaşında telefon alınmalı? Hedef sorgu: "çocuğa kaç yaşında telefon alınmalı". Hizmet: cocuk-ergen-psikolojisi. Not: AAP'nin 2026 önerileri kesin bir yaş vermiyor; yaş yerine hazır oluş ölçütleri anlatılır.
+- [ ] `bosanma-cocuga-nasil-anlatilir` — Boşanma çocuğa nasıl anlatılır? Yaşa göre örnek cümleler. Hedef sorgu: "boşanma çocuğa nasıl anlatılır" (3, 4, 5, 9 ve 12 yaş ayrı ayrı aranıyor). Hizmet: cocuk-ergen-psikolojisi.
+- [ ] `gece-gelen-panik-atak` — Gece gelen panik atak: uykudan panikle uyanmak. Hedef sorgu: "gece panik atak neden olur". Hizmet: bireysel-terapi.
+- [ ] `saglik-kaygisi` — Sağlık kaygısı (hastalık hastalığı): döngü nasıl kırılır? Hedef sorgu: "sağlık kaygısı nasıl geçer". Hizmet: bireysel-terapi.
 - [ ] `cocuklarda-ofke-nobetleri` — Çocuklarda öfke nöbetleri: yaşa göre normal sınırlar, ne yapmalı? Hedef sorgu: "çocuklarda öfke nöbeti nasıl geçer". Hizmet: cocuk-ergen-psikolojisi.
 - [ ] `sosyal-fobi-nedir` — Sosyal fobi (sosyal kaygı): utangaçlıktan farkı ve ne zaman destek alınmalı. Hedef sorgu: "sosyal fobi belirtileri". Hizmet: bireysel-terapi.
 - [ ] `cocuklarda-vurma-davranisi` — Vuran çocuk: 2, 3 ve 4 yaşta ne yapmalı? Hedef sorgu: "3 yaş çocuk vurma davranışı". Hizmet: cocuk-ergen-psikolojisi.
