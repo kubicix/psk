@@ -112,6 +112,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'gaslighting-nedir',
       'obsesyon-ve-kompulsiyonlar',
       'online-terapi-etkili-mi',
+      'ilk-psikolog-seansi-nasil-gecer',
     ],
   },
   {
@@ -235,7 +236,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
     ],
     relatedSlugs: ['bireysel-terapi', 'cocuk-ergen-psikolojisi', 'mmpi-testi'],
-    relatedPostSlugs: ['online-terapi-etkili-mi'],
+    relatedPostSlugs: ['online-terapi-etkili-mi', 'ilk-psikolog-seansi-nasil-gecer'],
   },
   {
     slug: 'gelisimsel-degerlendirme',
