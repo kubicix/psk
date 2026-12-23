@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { sendContactForm } from '@/lib/emailjs';
+import { trackContact } from '@/lib/track';
 
 interface ContactFormProps {
   /** Heading level of the form title, so each page keeps an unbroken heading order. */
@@ -35,6 +36,7 @@ export function ContactForm({ headingLevel = 'h3' }: ContactFormProps) {
     try {
       await sendContactForm(formRef.current);
       setStatus('success');
+      trackContact('form');
       formRef.current.reset();
     } catch (error) {
       console.error('Email send error:', error);

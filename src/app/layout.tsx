@@ -6,6 +6,7 @@ import { config } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import './globals.css';
 import { SITE_URL, GBP_URL } from '@/lib/constants';
+import { ContactClicks } from '@/components/layout/ContactClicks';
 
 // Prevent FontAwesome from dynamically adding CSS on the client (causes hydration shifts)
 config.autoAddCss = false;
@@ -214,6 +215,7 @@ export default function RootLayout({
         {children}
         {isVercel && <SpeedInsights />}
         {isVercel && <Analytics />}
+        {isVercel && <ContactClicks />}
       </body>
     </html>
   );

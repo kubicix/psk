@@ -7,6 +7,7 @@ import { faCheck } from '@fortawesome/free-solid-svg-icons';
 import { SubPageNavbar } from '@/components/layout/SubPageNavbar';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { CtaPanel } from '@/components/ui/CtaPanel';
+import { MobileCta } from '@/components/layout/MobileCta';
 import { Footer } from '@/components/layout/Footer';
 import { getAllServiceSlugs, getServiceBySlug, SERVICE_PAGES } from '@/lib/services';
 import { getPostMetaBySlug } from '@/lib/blog';
@@ -207,6 +208,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </div>
           </div>
         </article>
+
+        <MobileCta />
       </main>
 
       <Footer />

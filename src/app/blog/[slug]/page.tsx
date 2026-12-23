@@ -11,6 +11,7 @@ import { AuthorBio } from '@/components/blog/AuthorBio';
 import { BlogCard } from '@/components/blog/BlogCard';
 import { SubPageNavbar } from '@/components/layout/SubPageNavbar';
 import { CtaPanel } from '@/components/ui/CtaPanel';
+import { MobileCta } from '@/components/layout/MobileCta';
 import { Footer } from '@/components/layout/Footer';
 import { SITE_URL } from '@/lib/constants';
 import { SERVICE_PAGES } from '@/lib/services';
@@ -245,6 +246,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
           </div>
         </article>
+
+        <MobileCta />
       </main>
 
       <Footer />
