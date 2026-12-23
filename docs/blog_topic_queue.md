@@ -53,9 +53,9 @@ Listedeki her konunun kapak sahnesi `scripts/blog-cover/scenes.mjs` içinde haz�
 
 ## Bekleyen Taslaklar
 
-- `ilk-psikolog-seansi-nasil-gecer` — İlk Psikolog Seansı Nasıl Geçer? Hedef sorgular: "psikolog ilk seansta neler sorar", "psikolog ilk seans soruları". Hizmet: bireysel-terapi, online-terapi.
-  - llms.txt satırı: `- [İlk Psikolog Seansı Nasıl Geçer?](https://www.psikologasyaozcan.com.tr/blog/ilk-psikolog-seansi-nasil-gecer): İlk görüşmede konuşulanlar, sorulan sorular, gizlilik ve seansa hazırlık`
+(yok)
 
 ## Yayınlananlar
 
+- 2026-12-23 — `ilk-psikolog-seansi-nasil-gecer`
 - 2026-12-23 — `ekrani-kapatinca-ofkelenen-cocuk`
