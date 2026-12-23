@@ -27,7 +27,7 @@ No test suite exists. Verify changes via `npm run build` (catches TS/route error
 
    `draft: true` in frontmatter keeps a post out of production builds (`src/lib/blog.ts`). Topics come from `docs/blog_topic_queue.md`. Covers are drawn, not photographed: `node scripts/blog-cover/index.mjs <slug>` renders the scene in `scripts/blog-cover/scenes.mjs`. `node scripts/check-blog.mjs <slug>` must pass before a post is pushed. `public/llms.txt` is a static file — add a line there when a post or page is published.
 
-   A scheduled job also publishes to `main`, so pull before you start.
+   A scheduled job prepares posts on `seo/*` branches and opens pull requests; pull before you start.
 
 **Standalone pages:** `/hakkimda` (ProfilePage, the Person entity's home — blog author links point here) and `/iletisim` (ContactPage, reuses `ContactForm` + `ContactInfo`). Every route must set its own `alternates.canonical`; the root layout's canonical is the home URL and is inherited otherwise.
 
