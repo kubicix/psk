@@ -86,20 +86,28 @@ Daha detaylı alt başlıklar için üç diyez (`###`) kullanabilirsiniz.
 
 ---
 
-## 🗓️ Haftalık Otomatik Taslak ve `draft` Alanı
+## 🗓️ Yayın Akışı, Kapak Görseli ve Kontrol
 
-Claude masaüstü uygulamasında tanımlı **haftalık zamanlanmış görev**, `docs/blog_topic_queue.md`
-dosyasındaki sıradaki konuyu alıp `src/content/blog/` altına bir taslak yazar. Görev hiçbir
-zaman commit/push yapmaz.
+Konular `docs/blog_topic_queue.md` dosyasındaki sırayla yazılır. Frontmatter'da **`draft: true`**
+olan yazı production build'e girmez (sayfa, liste, sitemap ve RSS dahil); `npm run dev` ile
+önizlenebilir.
 
-*   Taslak, frontmatter'da **`draft: true`** ile gelir. `draft: true` olan yazı production
-    build'e girmez (sayfa, liste, sitemap ve RSS dahil) — yanlışlıkla push edilse bile
-    yayınlanmaz. `npm run dev` ile önizlenebilir.
-*   **Yayınlamak için:** (1) yazıyı okuyup düzeltin, (2) kuyruk dosyasındaki görsel brief'ine
-    göre görseli üretip `public/images/blog/<slug>.webp` olarak ekleyin (en az 1200×630),
-    (3) `draft: true` satırını silin ve `date` alanını yayın gününe çekin, (4) `public/llms.txt`
-    içindeki "Blog Yazıları" listesine yazının satırını ekleyin, (5) commit + push.
-*   Konu sırasını değiştirmek veya konu eklemek için `docs/blog_topic_queue.md` düzenlenir.
+Yayınlamak için:
+
+1.  **Kapak:** `node scripts/blog-cover/index.mjs <slug>` komutu, `scripts/blog-cover/scenes.mjs`
+    içindeki sahneyi `public/images/blog/<slug>.webp` olarak çizer (1200×630). Kuyruktaki
+    konuların sahneleri hazırdır. Yeni konu için sahne eklenir; önizleme:
+    `node scripts/blog-cover/index.mjs <slug> --preview onizleme.png` (kesikli çizgi, blog
+    kartının kırptığı alanı gösterir). Çizimde yazı kullanılmaz.
+2.  **Yayın tarihi:** `draft: true` satırı silinir, `date` yayın gününe çekilir.
+3.  **Bağlantılar:** slug, `src/lib/services.ts` içinde ilgili hizmetin `relatedPostSlugs`
+    listesine eklenir (yazının altındaki "Görüşme Seçenekleri" buradan gelir). `public/llms.txt`
+    içindeki "Blog Yazıları" listesine satırı eklenir.
+4.  **Kontrol:** `node scripts/check-blog.mjs <slug>` hatasız bitmeli. Slug/dosya adı, tarih,
+    açıklama uzunluğu, görsel, iç linkler, yasaklı ifadeler ve 3. adımdaki bağlantılar denetlenir.
+5.  `npm run build`, commit, push. Kuyruktaki satır "Yayınlananlar" bölümüne taşınır.
+
+**Tablo:** MDX'te `| a | b |` biçimindeki Markdown tabloları çalışmaz; HTML `<table>` yazılır.
 
 ---
 

@@ -25,7 +25,9 @@ No test suite exists. Verify changes via `npm run build` (catches TS/route error
 
 2. **Blog posts** (`/blog/[slug]`) — MDX files in `src/content/blog/`, read via Node `fs` at build time (`src/lib/blog.ts`, using `gray-matter` for frontmatter). Fully static, no admin UI. Adding a post = adding a `.mdx` file with the right frontmatter. Full authoring rules (slug/filename must match, no H1 in body, `.webp` images only, tag reuse for "related posts" matching, description length, etc.) are documented in `docs/blog_documentation.md` — read it before adding or editing posts.
 
-   `draft: true` in frontmatter keeps a post out of production builds (`src/lib/blog.ts`); a weekly scheduled task writes drafts from `docs/blog_topic_queue.md` and never commits. `public/llms.txt` is a static file — add a line there when a post or page is published.
+   `draft: true` in frontmatter keeps a post out of production builds (`src/lib/blog.ts`). Topics come from `docs/blog_topic_queue.md`. Covers are drawn, not photographed: `node scripts/blog-cover/index.mjs <slug>` renders the scene in `scripts/blog-cover/scenes.mjs`. `node scripts/check-blog.mjs <slug>` must pass before a post is pushed. `public/llms.txt` is a static file — add a line there when a post or page is published.
+
+   A scheduled job also publishes to `main`, so pull before you start.
 
 **Standalone pages:** `/hakkimda` (ProfilePage, the Person entity's home — blog author links point here) and `/iletisim` (ContactPage, reuses `ContactForm` + `ContactInfo`). Every route must set its own `alternates.canonical`; the root layout's canonical is the home URL and is inherited otherwise.
 
@@ -42,6 +44,8 @@ No test suite exists. Verify changes via `npm run build` (catches TS/route error
 **Icons:** FontAwesome (`@fortawesome/react-fontawesome` + free-solid/free-brands icon sets), referenced as icon objects in data files like `constants.ts`, not inline SVGs.
 
 **Contact form:** `src/components/ui/ContactForm.tsx` uses EmailJS (`@emailjs/browser`), configured via `NEXT_PUBLIC_EMAILJS_*` env vars (see `.env.example`). Includes a honeypot field for spam protection and inline success/error UI (not `alert()`).
+
+**Counting contacts:** `src/lib/track.ts` records form submissions and e-mail/Instagram clicks as page views of `/temas/form`, `/temas/eposta` and `/temas/instagram` in Vercel Analytics (custom events need a paid plan). These paths are not routes.
 
 **Images:** all images are `.webp` for consistency and performance — this is an enforced convention, not a suggestion (see blog doc's "common mistakes" section). The root-level `archive-*` files/images (`archive-README.md`, `archive-index.html`, etc.) are leftovers from the pre-Next.js static HTML/Bootstrap version of this site — not part of the active app, do not build features on them.
 
