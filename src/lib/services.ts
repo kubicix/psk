@@ -173,7 +173,11 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
     ],
     relatedSlugs: ['gelisimsel-degerlendirme', 'mmpi-testi', 'bireysel-terapi'],
-    relatedPostSlugs: ['cocuklarda-ayrilik-kaygisi', 'cocuklarda-ekran-suresi-baslama-yasi'],
+    relatedPostSlugs: [
+      'cocuklarda-ayrilik-kaygisi',
+      'cocuklarda-ekran-suresi-baslama-yasi',
+      'ekrani-kapatinca-ofkelenen-cocuk',
+    ],
   },
   {
     slug: 'online-terapi',
