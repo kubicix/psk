@@ -25,7 +25,6 @@ Listedeki her konunun kapak sahnesi `scripts/blog-cover/scenes.mjs` içinde haz�
 
 ## Sıradaki Konular
 
-- [ ] `pedagog-mu-cocuk-psikologu-mu` — Pedagog mu, çocuk psikoloğu mu? Farkları ve hangisine ne zaman gidilir. Hedef sorgu: "izmit pedagog", "pedagog mu psikolog mu". Hizmet: cocuk-ergen-psikolojisi. Not: "pedagog hizmeti" sunulduğu söylenmez.
 - [ ] `cocugumu-psikologa-ne-zaman-goturmeliyim` — Yaşa göre dikkat edilecek işaretler. Hedef sorgu: "çocuk psikoloğuna ne zaman gidilir". Hizmet: cocuk-ergen-psikolojisi.
 - [ ] `psikolog-mu-psikiyatrist-mi` — Psikolog mu psikiyatrist mi: kime gitmeliyim? Hedef sorgu: "psikolog mu psikiyatriste mi gitmeliyim". Hizmet: bireysel-terapi.
 - [ ] `okula-gitmek-istemeyen-cocuk` — Okul reddi: nedenleri ve ebeveynler için adımlar. Hedef sorgu: "çocuk okula gitmek istemiyorsa ne yapılmalı". Hizmet: cocuk-ergen-psikolojisi. Not: yarıyıl tatili dönüşünden önce yayınlanırsa daha değerli.
@@ -57,5 +56,6 @@ Listedeki her konunun kapak sahnesi `scripts/blog-cover/scenes.mjs` içinde haz�
 
 ## Yayınlananlar
 
+- 2026-12-24 — `pedagog-mu-cocuk-psikologu-mu`
 - 2026-12-23 — `ilk-psikolog-seansi-nasil-gecer`
 - 2026-12-23 — `ekrani-kapatinca-ofkelenen-cocuk`

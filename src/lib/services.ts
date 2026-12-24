@@ -178,6 +178,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'cocuklarda-ayrilik-kaygisi',
       'cocuklarda-ekran-suresi-baslama-yasi',
       'ekrani-kapatinca-ofkelenen-cocuk',
+      'pedagog-mu-cocuk-psikologu-mu',
     ],
   },
   {
